@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scrapers/basketball/scrape_basketball.py
-Unified Summit League Basketball player season stats and roster scraper (Men's & Women's)
+Unified Missouri Valley Conference Basketball player season stats and roster scraper (Men's & Women's)
 plus flexible "Non-Conf" slots for any Sidearm opponent.
 
 JSON layout (identical for every team file, so Datalinq graphics can use one path):
@@ -83,123 +83,193 @@ CONF_KEEP_PREVIOUS_ON = {
     "unverified_same_as_overall", "error", "not_found",
 }
 
-# ── Summit League Men's Basketball Configuration (_men slugs) ─────────────────
+# ── Missouri Valley Conference Men's Basketball Configuration (_men slugs) ───
 MENS_TEAMS_CONFIG: List[Dict[str, Any]] = [
     {
-        "name": "Kansas City",
-        "slug": "kansas_city_men",
-        "style": "new",
-        "stats_url": "https://kcroos.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://kcroos.com/sports/mens-basketball/roster/print/2026-27",
-    },
-    {
-        "name": "North Dakota",
-        "slug": "north_dakota_men",
+        "name": "Belmont",
+        "slug": "belmont_men",
         "style": "old",
-        "stats_url": "https://fightinghawks.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://fightinghawks.com/sports/mens-basketball/roster?print=true",
+        "stats_url": "https://belmontbruins.com/sports/mens-basketball/stats",
+        "roster_url": "https://belmontbruins.com/sports/mens-basketball/roster/print",
     },
     {
-        "name": "North Dakota State",
-        "slug": "north_dakota_state_men",
+        "name": "Bradley",
+        "slug": "bradley_men",
+        "style": "old",
+        "stats_url": "https://bradleybraves.com/sports/mens-basketball/stats",
+        "roster_url": "https://bradleybraves.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Drake",
+        "slug": "drake_men",
+        "style": "old",
+        "stats_url": "https://godrakebulldogs.com/sports/mens-basketball/stats",
+        "roster_url": "https://godrakebulldogs.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Evansville",
+        "slug": "evansville_men",
+        "style": "old",
+        "stats_url": "https://gopurpleaces.com/sports/mens-basketball/stats",
+        "roster_url": "https://gopurpleaces.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "UIC",
+        "slug": "uic_men",
+        "style": "old",
+        "stats_url": "https://uicflames.com/sports/mens-basketball/stats",
+        "roster_url": "https://uicflames.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Illinois State",
+        "slug": "illinois_state_men",
+        "style": "old",
+        "stats_url": "https://goredbirds.com/sports/mens-basketball/stats",
+        "roster_url": "https://goredbirds.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Indiana State",
+        "slug": "indiana_state_men",
+        "style": "old",
+        "stats_url": "https://gosycamores.com/sports/mens-basketball/stats",
+        "roster_url": "https://gosycamores.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Murray State",
+        "slug": "murray_state_men",
         "style": "new",
-        "stats_url": "https://gobison.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://gobison.com/sports/mens-basketball/roster/print",
+        "stats_url": "https://goracers.com/sports/mens-basketball/stats",
+        "roster_url": "https://goracers.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Northern Iowa",
+        "slug": "northern_iowa_men",
+        "style": "new",
+        "stats_url": "https://unipanthers.com/sports/mens-basketball/stats",
+        "roster_url": "https://unipanthers.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Southern Illinois",
+        "slug": "southern_illinois_men",
+        "style": "new",
+        "stats_url": "https://siusalukis.com/sports/mens-basketball/stats",
+        "roster_url": "https://siusalukis.com/sports/mens-basketball/roster/print",
+    },
+    {
+        "name": "Valparaiso",
+        "slug": "valparaiso_men",
+        "style": "old",
+        "stats_url": "https://valpoathletics.com/sports/mens-basketball/stats",
+        "roster_url": "https://valpoathletics.com/sports/mens-basketball/roster/print",
     },
     {
         "name": "Omaha",
         "slug": "omaha_men",
         "style": "new",
-        "stats_url": "https://omahamavs.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://omahamavs.com/sports/mens-basketball/roster/print",
-    },
-    {
-        "name": "Oral Roberts",
-        "slug": "oral_roberts_men",
-        "style": "old",
-        "stats_url": "https://oruathletics.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://oruathletics.com/sports/mens-basketball/roster?print=true",
-    },
-    {
-        "name": "South Dakota",
-        "slug": "south_dakota_men",
-        "style": "old",
-        "stats_url": "https://goyotes.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://goyotes.com/sports/mens-basketball/roster?print=true",
-    },
-    {
-        "name": "South Dakota State",
-        "slug": "south_dakota_state_men",
-        "style": "new",
-        "stats_url": "https://gojacks.com/sports/mens-basketball/stats/2026-27",
-        "roster_url": "https://gojacks.com/sports/mens-basketball/roster/print",
+        "stats_url": "https://omavs.com/sports/mens-basketball/stats",
+        "roster_url": "https://omavs.com/sports/mens-basketball/roster/print",
     },
     {
         "name": "St. Thomas",
         "slug": "st_thomas_men",
         "style": "new",
-        "stats_url": "https://tommiesports.com/sports/mbball/stats/2026-27",
-        "roster_url": "https://tommiesports.com/sports/mbball/roster/print",
+        "stats_url": "https://tommiesports.com/sports/mens-basketball/stats",
+        "roster_url": "https://tommiesports.com/sports/mens-basketball/roster/print",
     },
 ]
 
-# ── Summit League Women's Basketball Configuration ────────────────────────────
+# ── Missouri Valley Conference Women's Basketball Configuration ───────────────
 WOMENS_TEAMS_CONFIG: List[Dict[str, Any]] = [
     {
-        "name": "Kansas City",
-        "slug": "kansas_city_women",
-        "style": "new",
-        "stats_url": "https://kcroos.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://kcroos.com/sports/womens-basketball/roster/print/2026-27",
-    },
-    {
-        "name": "North Dakota",
-        "slug": "north_dakota_women",
+        "name": "Belmont",
+        "slug": "belmont_women",
         "style": "old",
-        "stats_url": "https://fightinghawks.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://fightinghawks.com/sports/womens-basketball/roster?print=true",
+        "stats_url": "https://belmontbruins.com/sports/womens-basketball/stats",
+        "roster_url": "https://belmontbruins.com/sports/womens-basketball/roster/print",
     },
     {
-        "name": "North Dakota State",
-        "slug": "north_dakota_state_women",
+        "name": "Bradley",
+        "slug": "bradley_women",
+        "style": "old",
+        "stats_url": "https://bradleybraves.com/sports/womens-basketball/stats",
+        "roster_url": "https://bradleybraves.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Drake",
+        "slug": "drake_women",
+        "style": "old",
+        "stats_url": "https://godrakebulldogs.com/sports/womens-basketball/stats",
+        "roster_url": "https://godrakebulldogs.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Evansville",
+        "slug": "evansville_women",
+        "style": "old",
+        "stats_url": "https://gopurpleaces.com/sports/womens-basketball/stats",
+        "roster_url": "https://gopurpleaces.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "UIC",
+        "slug": "uic_women",
+        "style": "old",
+        "stats_url": "https://uicflames.com/sports/womens-basketball/stats",
+        "roster_url": "https://uicflames.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Illinois State",
+        "slug": "illinois_state_women",
+        "style": "old",
+        "stats_url": "https://goredbirds.com/sports/womens-basketball/stats",
+        "roster_url": "https://goredbirds.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Indiana State",
+        "slug": "indiana_state_women",
+        "style": "old",
+        "stats_url": "https://gosycamores.com/sports/womens-basketball/stats",
+        "roster_url": "https://gosycamores.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Murray State",
+        "slug": "murray_state_women",
         "style": "new",
-        "stats_url": "https://gobison.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://gobison.com/sports/womens-basketball/roster/print",
+        "stats_url": "https://goracers.com/sports/womens-basketball/stats",
+        "roster_url": "https://goracers.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Northern Iowa",
+        "slug": "northern_iowa_women",
+        "style": "new",
+        "stats_url": "https://unipanthers.com/sports/womens-basketball/stats",
+        "roster_url": "https://unipanthers.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Southern Illinois",
+        "slug": "southern_illinois_women",
+        "style": "new",
+        "stats_url": "https://siusalukis.com/sports/womens-basketball/stats",
+        "roster_url": "https://siusalukis.com/sports/womens-basketball/roster/print",
+    },
+    {
+        "name": "Valparaiso",
+        "slug": "valparaiso_women",
+        "style": "old",
+        "stats_url": "https://valpoathletics.com/sports/womens-basketball/stats",
+        "roster_url": "https://valpoathletics.com/sports/womens-basketball/roster/print",
     },
     {
         "name": "Omaha",
         "slug": "omaha_women",
         "style": "new",
-        "stats_url": "https://omahamavs.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://omahamavs.com/sports/womens-basketball/roster/print/2026-27",
-    },
-    {
-        "name": "Oral Roberts",
-        "slug": "oral_roberts_women",
-        "style": "old",
-        "stats_url": "https://oruathletics.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://oruathletics.com/sports/womens-basketball/roster/2026-27?print=true",
-    },
-    {
-        "name": "South Dakota",
-        "slug": "south_dakota_women",
-        "style": "old",
-        "stats_url": "https://goyotes.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://goyotes.com/sports/womens-basketball/roster?print=true",
-    },
-    {
-        "name": "South Dakota State",
-        "slug": "south_dakota_state_women",
-        "style": "new",
-        "stats_url": "https://gojacks.com/sports/womens-basketball/stats/2026-27",
-        "roster_url": "https://gojacks.com/sports/womens-basketball/roster/print",
+        "stats_url": "https://omavs.com/sports/womens-basketball/stats",
+        "roster_url": "https://omavs.com/sports/womens-basketball/roster/print",
     },
     {
         "name": "St. Thomas",
         "slug": "st_thomas_women",
         "style": "new",
-        "stats_url": "https://tommiesports.com/sports/wbball/stats/2026-27",
-        "roster_url": "https://tommiesports.com/sports/wbball/roster/print/2026-27",
+        "stats_url": "https://tommiesports.com/sports/womens-basketball/stats",
+        "roster_url": "https://tommiesports.com/sports/womens-basketball/roster/print",
     },
 ]
 
@@ -1271,7 +1341,7 @@ def parse_overall_individual_table(soup: BeautifulSoup) -> List[Dict[str, Any]]:
     
 def parse_old_style_html_table(soup: BeautifulSoup) -> List[Dict[str, Any]]:
     """
-    Parses Sidearm Old Style jQuery UI tables (e.g. North Dakota, South Dakota, Oral Roberts).
+    Parses Sidearm Old Style jQuery UI tables (e.g. North Dakota, South Dakota, Oral Roberts, Belmont, Bradley, etc.).
     Scans candidate player tables without skipping valid DOM structures.
     Uses data-label attributes and cell positions directly.
     """
@@ -1577,7 +1647,6 @@ def write_run_status(sport: str, before: Dict[str, str]) -> None:
         "last_updated": max(stamps).isoformat() if stamps else None,
         "teams_updated": teams_updated,
         "game_log_targets": GAME_LOG_TARGETS,        
-
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / RUN_STATUS_FILE).write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -1858,7 +1927,6 @@ def build_non_conf_tasks(
     context: BrowserContext,
     semaphore: asyncio.Semaphore,                      
     roles: Optional[Dict[str, str]] = None             
-
 ) -> List[Any]:
     config = load_non_conf_config()
     tasks = []
@@ -1962,7 +2030,7 @@ async def run_scraper(gender_filter: str = "all", only: Optional[List[str]] = No
     logger.info(f"Finished in {time.time() - start_time:.1f}s")
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Summit League Basketball Player & Team Stats Scraper")
+    parser = argparse.ArgumentParser(description="Missouri Valley Conference Basketball Player & Team Stats Scraper")
     parser.add_argument("--gender", choices=["all", "men", "women"], default="all", help="Filter by gender")
     parser.add_argument("--only", help="Comma-separated team names/slugs to scrape")
     args = parser.parse_args()
