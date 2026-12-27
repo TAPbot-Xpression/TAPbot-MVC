@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAPbot — Hub Site</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ───────────────────────────────────────────────────────────────────────
+       DESIGN: Video-switcher style "source bank" matched to TAPbot suite palette
+       ─────────────────────────────────────────────────────────────────────── */
+    :root {
+      --bg:             #080c14;
+      --panel:          #0f1623;
+      --panel-2:        #161f30;
+      --surface:        #0f1623;
+      --surface-2:      #161f30;
+      --surface-3:      #1d2840;
+      --border:         #1e2d47;
+      --border-light:   #2a3d5c;
+      --line:           #1e2d47;
+      --text:           #e8edf5;
+      --text-muted:     #8a9fb8;
+      --muted:          #8a9fb8;
+      --faint:          #4d627d;
+      --purple:         #8b5cf6;       /* St. Thomas accent */
+      --purple-glow:    rgba(139, 92, 246, 0.35);
+      --live:           #10b981;
+      --stale:          #f59e0b;
+      --off:            #64748b;
+      --bad:            #ef4444;
+
+      --radius:         12px;
+      --radius-sm:      8px;
+    }
+
+    [data-color-mode="light"] {
+      --bg:             #f8fafc;
+      --panel:          #ffffff;
+      --panel-2:        #f1f5f9;
+      --surface:        #ffffff;
+      --surface-2:      #f1f5f9;
+      --surface-3:      #e2e8f0;
+      --border:         #cbd5e1;
+      --border-light:   #94a3b8;
+      --line:           #cbd5e1;
+      --text:           #0f172a;
+      --text-muted:     #475569;
+      --muted:          #475569;
+      --faint:          #94a3b8;
+      --purple:         #7c3aed;
+      --purple-glow:    rgba(124, 58, 237, 0.22);
+      --live:           #15803d;
+      --stale:          #b45309;
+      --off:            #64748b;
+      --bad:            #b91c1c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem 3.5rem;
+      background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.015) 3px 4px);
+      transition: background-color .25s, color .25s;
+    }
+    [data-color-mode="light"] body { background-image: none; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* ── Header ───────────────────────────────────────────────────────────── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: .95;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+    h1 span { color: var(--faint); }
+
+    /* ── Header Right Controls (Standardized Pill Button) ──────────────────── */
+    .header-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .control-pill-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 3px;
+    }
+
+    .control-pill-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .control-pill-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    /* ── Section Dividers / Group Headers ─────────────────────────────────── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.5rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .bank-gap {
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--line);
+    }
+
+    /* ── Source Bank Grid ─────────────────────────────────────────────────── */
+    .bank {
+      display: grid; gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    }
+
+    .source {
+      position: relative; display: flex; flex-direction: column; gap: 1.1rem;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.35rem 1.5rem 1.4rem;
+      color: inherit; text-decoration: none; overflow: hidden;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .source::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
+      background: var(--line); transition: background .15s, box-shadow .15s;
+    }
+    .source:hover, .source:focus-visible {
+      transform: translateY(-2px); border-color: var(--purple);
+      box-shadow: 0 8px 30px var(--purple-glow);
+    }
+    .source:hover::before, .source:focus-visible::before {
+      background: var(--purple); box-shadow: 0 0 14px var(--purple);
+    }
+    .source:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+    /* Placeholder style */
+    .source.placeholder {
+      opacity: 0.82;
+      border-style: dashed;
+    }
+    .source.placeholder:hover {
+      border-color: var(--border-light);
+      box-shadow: none;
+      transform: none;
+      cursor: default;
+    }
+    .source.placeholder::before {
+      background: var(--faint);
+      box-shadow: none;
+    }
+
+    .src-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .5rem .75rem;
+    }
+    .src-top-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .src-id {
+      font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 700;
+      letter-spacing: .14em; color: var(--faint);
+    }
+
+    /* ── Tally light + "Scan | Data" status text ────────────────────────────── */
+    .tally {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .76rem; font-weight: 600;
+      letter-spacing: .02em; color: var(--muted);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .tally i {
+      flex: 0 0 auto;
+      width: 11px; height: 11px; border-radius: 50%; background: var(--faint);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.04);
+    }
+    .tally b { font-weight: 800; }
+    .tally .tally-sep  { color: var(--border-light); margin: 0 .1rem; }
+    .tally .tally-data { color: var(--muted); }
+
+    .tally[data-state="live"]        i { background: var(--live);  box-shadow: 0 0 10px var(--live);  animation: pulse 2.4s ease-in-out infinite; }
+    .tally[data-state="stale"]       i { background: var(--stale); box-shadow: 0 0 10px var(--stale); }
+    .tally[data-state="off"]         i { background: var(--off); }
+    .tally[data-state="bad"]         i { background: var(--bad);   box-shadow: 0 0 10px var(--bad); }
+    .tally[data-state="placeholder"] i { background: var(--faint); }
+    .tally[data-state="live"]        .tally-scan { color: var(--live); }
+    .tally[data-state="stale"]       .tally-scan { color: var(--stale); }
+    .tally[data-state="off"]         .tally-scan { color: var(--off); }
+    .tally[data-state="bad"]         .tally-scan { color: var(--bad); }
+    .tally[data-state="placeholder"] .tally-scan { color: var(--faint); }
+
+    @keyframes pulse { 50% { opacity: .45; } }
+
+    .season-chip {
+      padding: 0.12rem 0.5rem;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--off);
+      background: var(--surface-2);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+    }
+    .season-chip[hidden] { display: none !important; }
+
+    .src-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1; text-transform: uppercase;
+    }
+    .src-league { color: var(--muted); font-size: 1rem; margin-top: .3rem; font-weight: 500; }
+
+    .src-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      margin-top: auto; padding-top: .9rem; border-top: 1px dashed var(--line);
+    }
+    .src-detail { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--faint); }
+
+    .src-open {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.2rem;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--purple);
+      transition: transform .15s;
+    }
+    .source:hover .src-open { transform: translateX(4px); }
+    .source.placeholder .src-open { color: var(--faint); transform: none; }
+
+    /* ── Footer ───────────────────────────────────────────────────────────── */
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    footer a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="wordmark">
+      <div class="eyebrow">Tommie Athletic Productions · Broadcast Operations Tool</div>
+      <h1>TAPbot <span>/ Hub Site</span></h1>
+    </div>
+
+    <!-- Standardized Theme Toggle -->
+    <div class="header-right-controls">
+      <div class="control-pill-group" role="group" aria-label="Theme Selection">
+        <button id="btnThemeToggle" class="control-pill-btn" onclick="toggleColorMode()">
+          <span id="themeToggleLabel">🌙 Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Group 1: Team & Season Stat Dashboards -->
+  <div class="section-label">Team &amp; Player Statistics</div>
+  <main class="bank" id="statsBank"></main>
+
+  <!-- Gap between stats and utility feeds -->
+  <div class="bank-gap"></div>
+
+  <!-- Group 2: Standings, Polls & Schedulers -->
+  <div class="section-label">Standings &amp; Schedules</div>
+  <main class="bank" id="utilityBank"></main>
+
+  <footer>
+    <a id="repoLink" href="https://github.com/TAPbot-Xpression/TAPbot" target="_blank" rel="noopener noreferrer">
+      TAPbot - Developed by St. Thomas Athletics - Hosted on GitHub
+    </a>
+  </footer>
+
+</div>
+
+<script>
+  // ══ HUB SITE CONFIGURATION ══════════════════════════════════════════════
+  const REPO_URL = 'https://github.com/TAPbot-Xpression/TAPbot';
+
+  // Tally light thresholds, based on SCAN age (hours).
+  //   age <= SCAN_FRESH_HOURS                      -> green
+  //   SCAN_FRESH_HOURS < age <= SCAN_STALE_HOURS   -> amber
+  //   age >  SCAN_STALE_HOURS                      -> red
+  // 26h = one nightly run (24h) plus 2h of slack for GitHub's scheduler delay.
+  const SCAN_FRESH_HOURS = 26;
+  const SCAN_STALE_HOURS = 48;
+
+  // false = the light always follows the scan age, even for out-of-season sports
+  //         (an "OFF-SEASON" chip is shown by the tally light instead).
+  // true  = out-of-season cards get a gray light and ignore the scan age.
+  const GRAY_OUT_OFF_SEASON = false;
+
+  // Group 1: Stat Dashboards (Hockey, Basketball, Diamond Sports, Volleyball, Football, Soccer)
+  const STAT_SPORTS = [
+    {
+      name: 'Hockey',
+      league: "Men's Ice Hockey (NCHC) & Women's Ice Hockey (WCHA)",
+      detail: '10 MHOC + Non Conf | 8 WHOC + Non Conf',
+      href: 'hockey/',
+      statusFile: 'hockey/last_scan.json',
+      fallbackStatusFile: 'hockey/st_thomas_mhockey.json',
+      seasonMonths: [10, 11, 12, 1, 2, 3, 4]
+    },
+    {
+      name: 'Basketball',
+      league: "Men's & Women's Basketball · Summit League",
+      detail: '16 programs + Non Conf',
+      href: 'basketball/',
+      statusFile: 'basketball/last_scan.json',
+      fallbackStatusFile: 'basketball/st_thomas_men.json',
+      seasonMonths: [11, 12, 1, 2, 3]
+    },
+    {
+      name: 'Diamond Sports',
+      league: 'Baseball & Softball · Summit League',
+      detail: '6 BSB + Non Conf | 7 SB + Non Conf',
+      href: 'diamondsports/',
+      statusFile: 'diamondsports/last_scan.json',
+      fallbackStatusFile: 'diamondsports/st_thomas_baseball.json',
+      seasonMonths: [2, 3, 4, 5, 6]
+    },
+    {
+      name: 'Volleyball',
+      league: "Women's Volleyball · Summit League",
+      detail: '8 programs + Non Conf',
+      href: 'volleyball/',
+      statusFile: 'volleyball/last_scan.json',
+      fallbackStatusFile: 'volleyball/st_thomas_wvball.json',
+      seasonMonths: [8, 9, 10, 11, 12]
+    },
+    {
+      name: 'Football',
+      league: "Pioneer Football League (PFL)",
+      detail: '11 programs + Non Conf',
+      href: 'football/',
+      statusFile: 'football/last_scan.json',
+      fallbackStatusFile: 'football/st_thomas.json',
+      seasonMonths: [8, 9, 10, 11, 12]
+    },
+    {
+      name: 'Soccer',
+      league: "Men's & Women's Soccer · Summit League",
+      detail: 'Coming soon · Scraper in development',
+      href: '#',
+      isPlaceholder: true,
+      seasonMonths: [8, 9, 10, 11]
+    }
+  ];
+
+  // Group 2: Standings, Polls & Scheduler
+  const UTILITY_SPORTS = [
+    {
+      name: 'Standings & Polls',
+      league: 'Conference standings + USCHO polls',
+      detail: '10 Standings + 2 Polls',
+      href: 'standings/',
+      statusFile: 'standings/last_scan.json',
+      fallbackStatusFile: 'standings/data.json',
+      seasonMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      name: 'Schedules & Results',
+      league: 'Full season schedules & final scores',
+      detail: '10 Sports · NCAA D1 + FCS',
+      href: 'schedulers/',
+      statusFile: 'schedulers/last_scan.json',
+      fallbackStatusFile: 'schedulers/all_schedules.json',
+      seasonMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ];
+
+  let globalSrcIndex = 1;
+
+  function createSourceCard(s, targetContainer) {
+    const isPh = !!s.isPlaceholder;
+    const a = document.createElement(isPh ? 'div' : 'a');
+    a.className = `source ${isPh ? 'placeholder' : ''}`;
+    if (!isPh) a.href = s.href;
+
+    const srcNum = String(globalSrcIndex++).padStart(2, '0');
+
+    a.innerHTML = `
+      <div class="src-top">
+        <div class="src-top-left">
+          <span class="src-id">SRC ${srcNum}</span>
+          <span class="season-chip" hidden>OFF-SEASON</span>
+        </div>
+        <span class="tally" data-state="${isPh ? 'placeholder' : 'checking'}">
+          <i></i><span class="tally-text">${isPh
+            ? '<span class="tally-scan">IN DEVELOPMENT</span>'
+            : '<span class="tally-scan">Checking…</span>'}</span>
+        </span>
+      </div>
+      <div>
+        <div class="src-name">${s.name}</div>
+        <div class="src-league">${s.league}</div>
+      </div>
+      <div class="src-foot">
+        <span class="src-detail">${s.detail}</span>
+        <span class="src-open">${isPh ? 'Planned' : 'Open dashboard →'}</span>
+      </div>`;
+
+    targetContainer.appendChild(a);
+    s._el = a;
+  }
+
+  // Populate Groups
+  const statsBank = document.getElementById('statsBank');
+  const utilityBank = document.getElementById('utilityBank');
+
+  STAT_SPORTS.forEach(s => createSourceCard(s, statsBank));
+  UTILITY_SPORTS.forEach(s => createSourceCard(s, utilityBank));
+
+  const ALL_SPORTS = [...STAT_SPORTS, ...UTILITY_SPORTS];
+
+  /**
+   * Dual-timestamp resolver.
+   * Reads last_scan / last_updated (or last_update) from last_scan.json or team files.
+   * Falls back to generated_at / updated_at if needed.
+   */
+  const SCAN_KEYS    = ['last_scan', 'generated_at', 'updated_at', 'scraped_at', 'timestamp', 'updated', 'as_of'];
+  const UPDATED_KEYS = ['last_updated', 'last_update', 'updated_at', 'generated_at', 'scraped_at', 'timestamp', 'updated', 'as_of'];
+
+  function pickStamp(o, keys) {
+    if (!o || typeof o !== 'object') return null;
+    for (const k of keys) {
+      if (o[k]) {
+        const t = Date.parse(o[k]);
+        if (!isNaN(t)) return { t, key: k };
+      }
+    }
+    return null;
+  }
+
+  function findTimestamps(obj) {
+    if (Array.isArray(obj)) obj = obj[0];
+    if (!obj || typeof obj !== 'object') return { scan: null, updated: null, legacy: false };
+
+    let scan = pickStamp(obj, SCAN_KEYS);
+    let updated = pickStamp(obj, UPDATED_KEYS);
+
+    // If nothing at root, look one level down (e.g. sports map)
+    if (!scan || !updated) {
+      for (const v of Object.values(obj)) {
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+          if (!scan) scan = pickStamp(v, SCAN_KEYS);
+          if (!updated) updated = pickStamp(v, UPDATED_KEYS);
+          if (scan && updated) break;
+        }
+      }
+    }
+
+    return {
+      scan: scan ? scan.t : null,
+      updated: updated ? updated.t : null,
+      legacy: !scan || scan.key !== 'last_scan'
+    };
+  }
+
+  function ago(ms) {
+    if (ms === null || isNaN(ms)) return '—';
+    const m = Math.round(Math.max(ms, 0) / 60000);
+    if (m < 60) return `${Math.max(m, 1)}m ago`;
+    const h = Math.round(m / 60);
+    if (h < 48) return `${h}h ago`;
+    return `${Math.round(h / 24)}d ago`;
+  }
+
+  /** Sets the light color and the "Scan: xx | Data: xx" text in the tally. */
+  function setTally(card, state, html, title) {
+    const t = card.querySelector('.tally');
+    t.dataset.state = state;
+    t.querySelector('.tally-text').innerHTML = html;
+    if (title) t.title = title; else t.removeAttribute('title');
+  }
+
+  function scanDataHtml(scanAge, updatedAge, legacy) {
+    const star = legacy ? '*' : '';
+    return `<span class="tally-scan">Scan: <b>${ago(scanAge)}${star}</b></span>` +
+           `<span class="tally-sep">|</span>` +
+           `<span class="tally-data">Data: <b>${ago(updatedAge)}${star}</b></span>`;
+  }
+
+  const LEGACY_NOTE =
+    '* This scraper has not been updated to write last_scan / last_updated yet. ' +
+    'Both values come from its generated_at / updated_at stamp.';
+
+  async function checkSport(s) {
+    if (s.isPlaceholder) return { state: 'placeholder', inSeason: true };
+
+    const month = new Date().getMonth() + 1;
+    const inSeason = s.seasonMonths.includes(month);
+
+    // Off-season chip by the top tally
+    const chip = s._el.querySelector('.season-chip');
+    if (chip) chip.hidden = inSeason;
+
+    try {
+      let res = await fetch(`${s.statusFile}?t=${Date.now()}`);
+      if (!res.ok && s.fallbackStatusFile) {
+        res = await fetch(`${s.fallbackStatusFile}?t=${Date.now()}`);
+      }
+      if (!res.ok) throw new Error(res.status);
+
+      const data = await res.json();
+      const { scan, updated, legacy } = findTimestamps(data);
+
+      // No usable timestamp at all: the file exists but we can't judge it.
+      if (scan === null && updated === null) {
+        setTally(s._el, 'stale', '<span class="tally-scan">NO TIMESTAMP</span>',
+                 'The JSON file has no recognizable timestamp field.');
+        return { state: 'stale', inSeason };
+      }
+
+      const now = Date.now();
+      const scanAge = scan !== null ? now - scan : (now - updated);
+      const updatedAge = updated !== null ? now - updated : null;
+      const scanHours = scanAge / 3600000;
+
+      let state;
+      if (!inSeason && GRAY_OUT_OFF_SEASON) state = 'off';
+      else if (scanHours <= SCAN_FRESH_HOURS) state = 'live';
+      else if (scanHours <= SCAN_STALE_HOURS) state = 'stale';
+      else state = 'bad';
+
+      setTally(s._el, state, scanDataHtml(scanAge, updatedAge, legacy), legacy ? LEGACY_NOTE : '');
+      return { state, inSeason };
+
+    } catch (e) {
+      setTally(s._el, 'bad', '<span class="tally-scan">NO DATA FILE</span>');
+      return { state: 'bad', inSeason };
+    }
+  }
+
+  // Trigger status checks across all sports
+  (async () => {
+    const activeToCheck = ALL_SPORTS.filter(s => !s.isPlaceholder);
+    await Promise.all(activeToCheck.map(checkSport));
+  })();
+
+  function toggleColorMode() {
+    const htmlEl = document.documentElement;
+    const currentMode = htmlEl.getAttribute('data-color-mode') || 'dark';
+    const nextMode = currentMode === 'dark' ? 'light' : 'dark';
+    applyColorMode(nextMode);
+  }
+
+  function applyColorMode(mode) {
+    document.documentElement.setAttribute('data-color-mode', mode);
+    const label = document.getElementById('themeToggleLabel');
+    if (label) label.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
+    try { localStorage.setItem('tap_color_mode', mode); } catch (e) {}
+  }
+
+  try {
+    const savedMode = localStorage.getItem('tap_color_mode') || 'dark';
+    applyColorMode(savedMode);
+  } catch (e) {}
+
+  document.getElementById('repoLink').href = REPO_URL;
+</script>
+</body>
+</html>
