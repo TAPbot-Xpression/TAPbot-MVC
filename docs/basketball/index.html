@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAPbot - Basketball</title>
+  <title>TAPbot - Missouri Valley Basketball</title>
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,26 +68,41 @@
     }
 
     /* ── Team Color Themes (Dynamically applied via data-theme) ─────────────── */
-    [data-theme="kansas_city"] {
-      --team-primary: #002b49; --team-accent: #004b87; --team-glow: rgba(0, 75, 135, 0.45); --team-light: #bae6fd; --team-btn-text: #ffffff;
+    [data-theme="belmont"] {
+      --team-primary: #00246b; --team-accent: #c8102e; --team-glow: rgba(200, 16, 46, 0.35); --team-light: #fee2e2; --team-btn-text: #ffffff;
     }
-    [data-theme="north_dakota"] {
-      --team-primary: #005a36; --team-accent: #009a44; --team-glow: rgba(0, 154, 68, 0.35); --team-light: #bbf7d0; --team-btn-text: #ffffff;
+    [data-theme="bradley"] {
+      --team-primary: #7a1020; --team-accent: #a6192e; --team-glow: rgba(166, 25, 46, 0.35); --team-light: #fecdd3; --team-btn-text: #ffffff;
     }
-    [data-theme="north_dakota_state"] {
-      --team-primary: #005643; --team-accent: #007a5e; --team-glow: rgba(0, 122, 94, 0.4); --team-light: #a7f3d0; --team-btn-text: #ffffff;
+    [data-theme="drake"] {
+      --team-primary: #002266; --team-accent: #0039a6; --team-glow: rgba(0, 57, 166, 0.35); --team-light: #bfdbfe; --team-btn-text: #ffffff;
+    }
+    [data-theme="evansville"] {
+      --team-primary: #310f4c; --team-accent: #6d208a; --team-glow: rgba(109, 32, 138, 0.35); --team-light: #f3e8ff; --team-btn-text: #ffffff;
+    }
+    [data-theme="uic"] {
+      --team-primary: #001e62; --team-accent: #d50032; --team-glow: rgba(213, 0, 50, 0.35); --team-light: #fee2e2; --team-btn-text: #ffffff;
+    }
+    [data-theme="illinois_state"] {
+      --team-primary: #8e0c1a; --team-accent: #ce1126; --team-glow: rgba(206, 17, 38, 0.35); --team-light: #fee2e2; --team-btn-text: #ffffff;
+    }
+    [data-theme="indiana_state"] {
+      --team-primary: #002547; --team-accent: #0056a3; --team-glow: rgba(0, 86, 163, 0.35); --team-light: #bfdbfe; --team-btn-text: #ffffff;
+    }
+    [data-theme="murray_state"] {
+      --team-primary: #002147; --team-accent: #eeac12; --team-glow: rgba(238, 172, 18, 0.35); --team-light: #fef3c7; --team-btn-text: #000000;
+    }
+    [data-theme="northern_iowa"] {
+      --team-primary: #330b4c; --team-accent: #ffd100; --team-glow: rgba(255, 209, 0, 0.35); --team-light: #fef9c3; --team-btn-text: #000000;
+    }
+    [data-theme="southern_illinois"] {
+      --team-primary: #501729; --team-accent: #8a2b4a; --team-glow: rgba(138, 43, 74, 0.35); --team-light: #fce7f3; --team-btn-text: #ffffff;
+    }
+    [data-theme="valparaiso"] {
+      --team-primary: #42220f; --team-accent: #ffcc00; --team-glow: rgba(255, 204, 0, 0.35); --team-light: #fef08a; --team-btn-text: #000000;
     }
     [data-theme="omaha"] {
       --team-primary: #1a1a1a; --team-accent: #d12631; --team-glow: rgba(209, 38, 49, 0.38); --team-light: #fecaca; --team-btn-text: #ffffff;
-    }
-    [data-theme="oral_roberts"] {
-      --team-primary: #002d62; --team-accent: #c5b358; --team-glow: rgba(197, 179, 88, 0.35); --team-light: #fef3c7; --team-btn-text: #000000;
-    }
-    [data-theme="south_dakota"] {
-      --team-primary: #780000; --team-accent: #c8102e; --team-glow: rgba(200, 16, 46, 0.35); --team-light: #fecdd3; --team-btn-text: #ffffff;
-    }
-    [data-theme="south_dakota_state"] {
-      --team-primary: #0033a0; --team-accent: #0056b3; --team-glow: rgba(0, 86, 179, 0.45); --team-light: #bfdbfe; --team-btn-text: #ffffff;
     }
     [data-theme="st_thomas"] {
       --team-primary: #5b2d86; --team-accent: #8b5cf6; --team-glow: rgba(139, 92, 246, 0.32); --team-light: #ddd6fe; --team-btn-text: #ffffff;
@@ -785,7 +800,7 @@
   <header>
     <div class="wordmark">
       <span class="wordmark-eyebrow" id="eyebrowText">Tommie Athletic Productions Broadcast Operations Tool · 2026-27 Season</span>
-      <h1 id="pageTitle">Summit League Men's Basketball Stats</h1>
+      <h1 id="pageTitle">Missouri Valley Conference Men's Basketball Stats</h1>
       <div class="meta" id="metaBar">Loading data…</div>
     </div>
 
@@ -837,7 +852,7 @@
     <div class="table-card">
       <div class="table-card-header">
         <div>
-          <div class="table-card-title" id="tableCardTitle">Summit League Table · Team Stats</div>
+          <div class="table-card-title" id="tableCardTitle">Missouri Valley Conference Table · Team Stats</div>
           <div class="table-card-sub" id="tableSub">—</div>
         </div>
         <div class="status-bar"><span class="status-dot" id="statusDot"></span><span id="statusText">Loading…</span></div>
@@ -965,7 +980,7 @@
 
   <!-- Footer -->
   <footer>
-    <a href="https://github.com/TAPbot-Xpression/TAPbot" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/TAPbot-Xpression/TAPbot-MVC" target="_blank" rel="noopener noreferrer">
       TAPbot - Developed by St. Thomas Athletics - Hosted on GitHub
     </a>
   </footer>
@@ -976,34 +991,114 @@
   // ── Teams & Conference Registry ────────────────────────────────────────────
   const TEAMS = [
     {
-      id: 'kansas_city',
-      name: 'Kansas City Roos',
-      shortName: 'Kansas City',
-      color: '#004b87',
+      id: 'belmont',
+      name: 'Belmont Bruins',
+      shortName: 'Belmont',
+      color: '#00246b',
       textColor: '#ffffff',
-      acronym: 'KC',
-      men: { file: 'kansas_city_men.json', statsUrl: 'https://kcroos.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://kcroos.com/sports/mens-basketball/roster/print/2026-27' },
-      women: { file: 'kansas_city_women.json', statsUrl: 'https://kcroos.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://kcroos.com/sports/womens-basketball/roster/print/2026-27' }
+      acronym: 'BEL',
+      men: { file: 'belmont_men.json', statsUrl: 'https://belmontbruins.com/sports/mens-basketball/stats', rosterUrl: 'https://belmontbruins.com/sports/mens-basketball/roster/print' },
+      women: { file: 'belmont_women.json', statsUrl: 'https://belmontbruins.com/sports/womens-basketball/stats', rosterUrl: 'https://belmontbruins.com/sports/womens-basketball/roster/print' }
     },
     {
-      id: 'north_dakota',
-      name: 'North Dakota Fighting Hawks',
-      shortName: 'North Dakota',
-      color: '#009a44',
+      id: 'bradley',
+      name: 'Bradley Braves',
+      shortName: 'Bradley',
+      color: '#a6192e',
       textColor: '#ffffff',
-      acronym: 'UND',
-      men: { file: 'north_dakota_men.json', statsUrl: 'https://fightinghawks.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://fightinghawks.com/sports/mens-basketball/roster?print=true' },
-      women: { file: 'north_dakota_women.json', statsUrl: 'https://fightinghawks.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://fightinghawks.com/sports/womens-basketball/roster?print=true' }
+      acronym: 'BRAD',
+      men: { file: 'bradley_men.json', statsUrl: 'https://bradleybraves.com/sports/mens-basketball/stats', rosterUrl: 'https://bradleybraves.com/sports/mens-basketball/roster/print' },
+      women: { file: 'bradley_women.json', statsUrl: 'https://bradleybraves.com/sports/womens-basketball/stats', rosterUrl: 'https://bradleybraves.com/sports/womens-basketball/roster/print' }
     },
     {
-      id: 'north_dakota_state',
-      name: 'North Dakota State Bison',
-      shortName: 'North Dakota State',
-      color: '#005643',
+      id: 'drake',
+      name: 'Drake Bulldogs',
+      shortName: 'Drake',
+      color: '#0039a6',
       textColor: '#ffffff',
-      acronym: 'NDSU',
-      men: { file: 'north_dakota_state_men.json', statsUrl: 'https://gobison.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://gobison.com/sports/mens-basketball/roster/print' },
-      women: { file: 'north_dakota_state_women.json', statsUrl: 'https://gobison.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://gobison.com/sports/womens-basketball/roster/print/2026-27' }
+      acronym: 'DU',
+      men: { file: 'drake_men.json', statsUrl: 'https://godrakebulldogs.com/sports/mens-basketball/stats', rosterUrl: 'https://godrakebulldogs.com/sports/mens-basketball/roster/print' },
+      women: { file: 'drake_women.json', statsUrl: 'https://godrakebulldogs.com/sports/womens-basketball/stats', rosterUrl: 'https://godrakebulldogs.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'evansville',
+      name: 'Evansville Purple Aces',
+      shortName: 'Evansville',
+      color: '#46166b',
+      textColor: '#ffffff',
+      acronym: 'UE',
+      men: { file: 'evansville_men.json', statsUrl: 'https://gopurpleaces.com/sports/mens-basketball/stats', rosterUrl: 'https://gopurpleaces.com/sports/mens-basketball/roster/print' },
+      women: { file: 'evansville_women.json', statsUrl: 'https://gopurpleaces.com/sports/womens-basketball/stats', rosterUrl: 'https://gopurpleaces.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'uic',
+      name: 'UIC Flames',
+      shortName: 'UIC',
+      color: '#001e62',
+      textColor: '#d50032',
+      acronym: 'UIC',
+      men: { file: 'uic_men.json', statsUrl: 'https://uicflames.com/sports/mens-basketball/stats', rosterUrl: 'https://uicflames.com/sports/mens-basketball/roster/print' },
+      women: { file: 'uic_women.json', statsUrl: 'https://uicflames.com/sports/womens-basketball/stats', rosterUrl: 'https://uicflames.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'illinois_state',
+      name: 'Illinois State Redbirds',
+      shortName: 'Illinois State',
+      color: '#ce1126',
+      textColor: '#ffffff',
+      acronym: 'ISU',
+      men: { file: 'illinois_state_men.json', statsUrl: 'https://goredbirds.com/sports/mens-basketball/stats', rosterUrl: 'https://goredbirds.com/sports/mens-basketball/roster/print' },
+      women: { file: 'illinois_state_women.json', statsUrl: 'https://goredbirds.com/sports/womens-basketball/stats', rosterUrl: 'https://goredbirds.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'indiana_state',
+      name: 'Indiana State Sycamores',
+      shortName: 'Indiana State',
+      color: '#00386b',
+      textColor: '#ffffff',
+      acronym: 'INS',
+      men: { file: 'indiana_state_men.json', statsUrl: 'https://gosycamores.com/sports/mens-basketball/stats', rosterUrl: 'https://gosycamores.com/sports/mens-basketball/roster/print' },
+      women: { file: 'indiana_state_women.json', statsUrl: 'https://gosycamores.com/sports/womens-basketball/stats', rosterUrl: 'https://gosycamores.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'murray_state',
+      name: 'Murray State Racers',
+      shortName: 'Murray State',
+      color: '#002147',
+      textColor: '#eeac12',
+      acronym: 'MUR',
+      men: { file: 'murray_state_men.json', statsUrl: 'https://goracers.com/sports/mens-basketball/stats', rosterUrl: 'https://goracers.com/sports/mens-basketball/roster/print' },
+      women: { file: 'murray_state_women.json', statsUrl: 'https://goracers.com/sports/womens-basketball/stats', rosterUrl: 'https://goracers.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'northern_iowa',
+      name: 'Northern Iowa Panthers',
+      shortName: 'Northern Iowa',
+      color: '#4b116f',
+      textColor: '#ffd100',
+      acronym: 'UNI',
+      men: { file: 'northern_iowa_men.json', statsUrl: 'https://unipanthers.com/sports/mens-basketball/stats', rosterUrl: 'https://unipanthers.com/sports/mens-basketball/roster/print' },
+      women: { file: 'northern_iowa_women.json', statsUrl: 'https://unipanthers.com/sports/womens-basketball/stats', rosterUrl: 'https://unipanthers.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'southern_illinois',
+      name: 'Southern Illinois Salukis',
+      shortName: 'Southern Illinois',
+      color: '#72223c',
+      textColor: '#ffffff',
+      acronym: 'SIU',
+      men: { file: 'southern_illinois_men.json', statsUrl: 'https://siusalukis.com/sports/mens-basketball/stats', rosterUrl: 'https://siusalukis.com/sports/mens-basketball/roster/print' },
+      women: { file: 'southern_illinois_women.json', statsUrl: 'https://siusalukis.com/sports/womens-basketball/stats', rosterUrl: 'https://siusalukis.com/sports/womens-basketball/roster/print' }
+    },
+    {
+      id: 'valparaiso',
+      name: 'Valparaiso Beacons',
+      shortName: 'Valparaiso',
+      color: '#613318',
+      textColor: '#ffcc00',
+      acronym: 'VAL',
+      men: { file: 'valparaiso_men.json', statsUrl: 'https://valpoathletics.com/sports/mens-basketball/stats', rosterUrl: 'https://valpoathletics.com/sports/mens-basketball/roster/print' },
+      women: { file: 'valparaiso_women.json', statsUrl: 'https://valpoathletics.com/sports/womens-basketball/stats', rosterUrl: 'https://valpoathletics.com/sports/womens-basketball/roster/print' }
     },
     {
       id: 'omaha',
@@ -1012,38 +1107,8 @@
       color: '#d12631',
       textColor: '#ffffff',
       acronym: 'UNO',
-      men: { file: 'omaha_men.json', statsUrl: 'https://omahamavs.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://omahamavs.com/sports/mens-basketball/roster/print' },
-      women: { file: 'omaha_women.json', statsUrl: 'https://omahamavs.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://omahamavs.com/sports/womens-basketball/roster/print/2026-27' }
-    },
-    {
-      id: 'oral_roberts',
-      name: 'Oral Roberts Golden Eagles',
-      shortName: 'Oral Roberts',
-      color: '#c5b358',
-      textColor: '#000000',
-      acronym: 'ORU',
-      men: { file: 'oral_roberts_men.json', statsUrl: 'https://oruathletics.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://oruathletics.com/sports/mens-basketball/roster?print=true' },
-      women: { file: 'oral_roberts_women.json', statsUrl: 'https://oruathletics.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://oruathletics.com/sports/womens-basketball/roster/2026-27?print=true' }
-    },
-    {
-      id: 'south_dakota',
-      name: 'South Dakota Coyotes',
-      shortName: 'South Dakota',
-      color: '#c8102e',
-      textColor: '#ffffff',
-      acronym: 'USD',
-      men: { file: 'south_dakota_men.json', statsUrl: 'https://goyotes.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://goyotes.com/sports/mens-basketball/roster?print=true' },
-      women: { file: 'south_dakota_women.json', statsUrl: 'https://goyotes.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://goyotes.com/sports/womens-basketball/roster?print=true' }
-    },
-    {
-      id: 'south_dakota_state',
-      name: 'South Dakota State Jackrabbits',
-      shortName: 'South Dakota State',
-      color: '#0033a0',
-      textColor: '#ffffff',
-      acronym: 'SDSU',
-      men: { file: 'south_dakota_state_men.json', statsUrl: 'https://gojacks.com/sports/mens-basketball/stats/2026-27', rosterUrl: 'https://gojacks.com/sports/mens-basketball/roster/print' },
-      women: { file: 'south_dakota_state_women.json', statsUrl: 'https://gojacks.com/sports/womens-basketball/stats/2026-27', rosterUrl: 'https://gojacks.com/sports/womens-basketball/roster/print' }
+      men: { file: 'omaha_men.json', statsUrl: 'https://omavs.com/sports/mens-basketball/stats', rosterUrl: 'https://omavs.com/sports/mens-basketball/roster/print' },
+      women: { file: 'omaha_women.json', statsUrl: 'https://omavs.com/sports/womens-basketball/stats', rosterUrl: 'https://omavs.com/sports/womens-basketball/roster/print' }
     },
     {
       id: 'st_thomas',
@@ -1052,8 +1117,8 @@
       color: '#8b5cf6',
       textColor: '#ffffff',
       acronym: 'UST',
-      men: { file: 'st_thomas_men.json', statsUrl: 'https://tommiesports.com/sports/mbball/stats/2026-27', rosterUrl: 'https://tommiesports.com/sports/mbball/roster/print' },
-      women: { file: 'st_thomas_women.json', statsUrl: 'https://tommiesports.com/sports/wbball/stats/2026-27', rosterUrl: 'https://tommiesports.com/sports/wbball/roster/print/2026-27' }
+      men: { file: 'st_thomas_men.json', statsUrl: 'https://tommiesports.com/sports/mens-basketball/stats', rosterUrl: 'https://tommiesports.com/sports/mens-basketball/roster/print' },
+      women: { file: 'st_thomas_women.json', statsUrl: 'https://tommiesports.com/sports/womens-basketball/stats', rosterUrl: 'https://tommiesports.com/sports/womens-basketball/roster/print' }
     },
     {
       id: 'non_conf',
@@ -1148,7 +1213,7 @@
   let sortTeamKey = 'ppg';
   let sortTeamAsc = false;
   let cmpA = 'st_thomas';
-  let cmpB = 'south_dakota_state';
+  let cmpB = 'drake';
   let lbKey = null;
 
   // Player roster state
@@ -1277,8 +1342,8 @@
     document.getElementById('btnDivisionWomen').classList.toggle('active', gender === 'women');
 
     const genderLabel = gender === 'women' ? "Women's Basketball" : "Men's Basketball";
-    document.getElementById('pageTitle').textContent = `Summit League ${genderLabel} Stats`;
-    document.getElementById('tableCardTitle').textContent = `Summit League Table · Team Stats`;
+    document.getElementById('pageTitle').textContent = `Missouri Valley Conference ${genderLabel} Stats`;
+    document.getElementById('tableCardTitle').textContent = `Missouri Valley Conference Table · Team Stats`;
 
     lbKey = null;
     loadAll();
@@ -1376,7 +1441,7 @@
       `Ranked by ${sortLabel} · ${sortTeamKey === 'team' ? (sortTeamAsc ? 'A–Z' : 'Z–A') : (sortTeamAsc ? 'low → high' : 'high → low')}`;
 
     document.getElementById('tableNote').innerHTML =
-      `<div>Ranks are calculated among Summit League conference programs. A non-conference opponent (dashed row, <strong>NC</strong> tag) is provided for scouting reference and is unranked.</div>`;
+      `<div>Ranks are calculated among Missouri Valley Conference programs. A non-conference opponent (dashed row, <strong>NC</strong> tag) is provided for scouting reference and is unranked.</div>`;
   }
 
   // ═════════ VIEW 2: COMPARE TEAMS ═════════
@@ -1432,7 +1497,7 @@
           +   (winner === 'a' ? `<span class="cmp-check">✓</span>` : '')
           +   `<div class="cmp-val">${esc(fA.main)}</div>`
           + `</div>`
-          + `<button class="cmp-label${active}" onclick="openLeaderboard('${s.key}')" title="Click to rank all Summit League teams">${esc(s.label)}<small>${s.dir === 'low' ? 'lower is better' : 'higher is better'}</small></button>`
+          + `<button class="cmp-label${active}" onclick="openLeaderboard('${s.key}')" title="Click to rank all Missouri Valley teams">${esc(s.label)}<small>${s.dir === 'low' ? 'lower is better' : 'higher is better'}</small></button>`
           + `<div class="cmp-side b${winner === 'b' ? ' win' : ''}" style="--c:${tB.color}">`
           +   `<div class="cmp-bar" style="width:${wB}%"></div>`
           +   `<div class="cmp-val">${esc(fB.main)}</div>`
@@ -1444,9 +1509,9 @@
     });
 
     const head = `<div class="cmp-head">`
-      + `<div class="cmp-team a" style="--c:${tA.color}"><div><div class="cmp-name">${esc(teamName(cmpA) === tA.shortName ? dA.name : teamName(cmpA))}</div><div class="cmp-sub">${tA.nonConf ? 'Non-Conference' : 'Summit League'}</div></div><div class="cmp-badge" style="color:${tA.textColor || '#ffffff'};">${esc(tA.acronym)}</div></div>`
+      + `<div class="cmp-team a" style="--c:${tA.color}"><div><div class="cmp-name">${esc(teamName(cmpA) === tA.shortName ? dA.name : teamName(cmpA))}</div><div class="cmp-sub">${tA.nonConf ? 'Non-Conference' : 'Missouri Valley Conference'}</div></div><div class="cmp-badge" style="color:${tA.textColor || '#ffffff'};">${esc(tA.acronym)}</div></div>`
       + `<div class="cmp-mid"><div class="vs">VS</div><div class="tally">${winsA} – ${winsB}${ties ? ` · ${ties} tied` : ''}<br>categories won</div></div>`
-      + `<div class="cmp-team b" style="--c:${tB.color}"><div class="cmp-badge" style="color:${tB.textColor || '#ffffff'};">${esc(tB.acronym)}</div><div><div class="cmp-name">${esc(teamName(cmpB) === tB.shortName ? dB.name : teamName(cmpB))}</div><div class="cmp-sub">${tB.nonConf ? 'Non-Conference' : 'Summit League'}</div></div></div>`
+      + `<div class="cmp-team b" style="--c:${tB.color}"><div class="cmp-badge" style="color:${tB.textColor || '#ffffff'};">${esc(tB.acronym)}</div><div><div class="cmp-name">${esc(teamName(cmpB) === tB.shortName ? dB.name : teamName(cmpB))}</div><div class="cmp-sub">${tB.nonConf ? 'Non-Conference' : 'Missouri Valley Conference'}</div></div></div>`
       + `</div>`;
 
     card.innerHTML = head + body;
@@ -1476,7 +1541,7 @@
     const without = ids.filter(id => !ranks[id]).sort((a, b) => teamName(a).localeCompare(teamName(b)));
 
     const genderLabel = CURRENT_GENDER === 'women' ? "Women's Basketball" : "Men's Basketball";
-    document.getElementById('lbTitle').textContent = `${stat.label} · Summit League Leaderboard`;
+    document.getElementById('lbTitle').textContent = `${stat.label} · Missouri Valley Leaderboard`;
     document.getElementById('lbSub').textContent = `${stat.dir === 'low' ? 'Lower is better' : 'Higher is better'} · ${genderLabel}`;
 
     const card = (id) => {
@@ -1863,7 +1928,7 @@
     let upd = updList.length ? updList[updList.length - 1] : null;
 
     document.getElementById('metaBar').textContent =
-      `${ids.length} Summit League teams${DATA['non_conf'] ? ' + non-conference opponent' : ''} · Updated: ${fmtTime(upd)}`;
+      `${ids.length} Missouri Valley teams${DATA['non_conf'] ? ' + non-conference opponent' : ''} · Updated: ${fmtTime(upd)}`;
 
     const dot = document.getElementById('statusDot');
     const txt = document.getElementById('statusText');
@@ -1901,8 +1966,8 @@
     } catch (e) {}
 
     const genderLabel = CURRENT_GENDER === 'women' ? "Women's Basketball" : "Men's Basketball";
-    document.getElementById('pageTitle').textContent = `Summit League ${genderLabel} Stats`;
-    document.getElementById('tableCardTitle').textContent = `Summit League Table · Team Stats`;
+    document.getElementById('pageTitle').textContent = `Missouri Valley Conference ${genderLabel} Stats`;
+    document.getElementById('tableCardTitle').textContent = `Missouri Valley Conference Table · Team Stats`;
 
     if (!CURRENT_PLAYER_TEAM || !TEAMS.find(t => t.id === CURRENT_PLAYER_TEAM)) {
       CURRENT_PLAYER_TEAM = 'st_thomas';
