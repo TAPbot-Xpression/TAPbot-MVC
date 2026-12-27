@@ -1,0 +1,1055 @@
+{
+  "last_scan": "2026-12-27T19:48:27.288900+00:00",
+  "last_updated": "2026-12-27T19:48:27.288900+00:00",
+  "updated_at": "2026-12-27T19:48:27.288900+00:00",
+  "generated_at": "2026-12-27T19:48:27.288900+00:00",
+  "team": "St. Thomas (MN)",
+  "sports": {
+    "football": {
+      "name": "Football",
+      "game_count": 0,
+      "games": [],
+      "opponent_schedule": {
+        "team": "",
+        "source": "auto",
+        "game_count": 0,
+        "games": [],
+        "note": "No upcoming St. Thomas home game, so there is no home opponent to look up."
+      }
+    },
+    "volleyball": {
+      "name": "Volleyball",
+      "game_count": 0,
+      "games": [],
+      "opponent_schedule": {
+        "team": "",
+        "source": "auto",
+        "game_count": 0,
+        "games": [],
+        "note": "No upcoming St. Thomas home game, so there is no home opponent to look up."
+      }
+    },
+    "mens_soccer": {
+      "name": "Men's Soccer",
+      "game_count": 0,
+      "games": [],
+      "opponent_schedule": {
+        "team": "",
+        "source": "auto",
+        "game_count": 0,
+        "games": [],
+        "note": "No upcoming St. Thomas home game, so there is no home opponent to look up."
+      }
+    },
+    "womens_soccer": {
+      "name": "Women's Soccer",
+      "game_count": 0,
+      "games": [],
+      "opponent_schedule": {
+        "team": "",
+        "source": "auto",
+        "game_count": 0,
+        "games": [],
+        "note": "No upcoming St. Thomas home game, so there is no home opponent to look up."
+      }
+    },
+    "mens_hockey": {
+      "name": "Men's Hockey",
+      "game_count": 16,
+      "games": [
+        {
+          "game_id": "6643185",
+          "date": "Jan. 1",
+          "home_away": "AT",
+          "opponent": "{SUP}1{}Providence"
+        },
+        {
+          "game_id": "6643186",
+          "date": "Jan. 2",
+          "home_away": "AT",
+          "opponent": "{SUP}1{}Providence"
+        },
+        {
+          "game_id": "6643427",
+          "date": "Jan. 8",
+          "home_away": "VS",
+          "opponent": "St. Cloud State"
+        },
+        {
+          "game_id": "6643428",
+          "date": "Jan. 9",
+          "home_away": "VS",
+          "opponent": "St. Cloud State"
+        },
+        {
+          "game_id": "6643218",
+          "date": "Jan. 15",
+          "home_away": "AT",
+          "opponent": "{SUP}9{}North Dakota"
+        },
+        {
+          "game_id": "6643219",
+          "date": "Jan. 16",
+          "home_away": "AT",
+          "opponent": "{SUP}9{}North Dakota"
+        },
+        {
+          "game_id": "6642768",
+          "date": "Jan. 22",
+          "home_away": "VS",
+          "opponent": "{SUP}12{}Western Michigan"
+        },
+        {
+          "game_id": "6642769",
+          "date": "Jan. 23",
+          "home_away": "VS",
+          "opponent": "{SUP}12{}Western Michigan"
+        },
+        {
+          "game_id": "6643240",
+          "date": "Feb. 5",
+          "home_away": "VS",
+          "opponent": "{SUP}14{}Miami"
+        },
+        {
+          "game_id": "6643241",
+          "date": "Feb. 6",
+          "home_away": "VS",
+          "opponent": "{SUP}14{}Miami"
+        },
+        {
+          "game_id": "6642830",
+          "date": "Feb. 12",
+          "home_away": "AT",
+          "opponent": "{SUP}4{}Minnesota Duluth"
+        },
+        {
+          "game_id": "6642831",
+          "date": "Feb. 13",
+          "home_away": "AT",
+          "opponent": "{SUP}4{}Minnesota Duluth"
+        },
+        {
+          "game_id": "6643429",
+          "date": "Feb. 19",
+          "home_away": "VS",
+          "opponent": "Arizona St."
+        },
+        {
+          "game_id": "6643430",
+          "date": "Feb. 20",
+          "home_away": "VS",
+          "opponent": "Arizona St."
+        },
+        {
+          "game_id": "6643431",
+          "date": "Feb. 26",
+          "home_away": "AT",
+          "opponent": "St. Cloud State"
+        },
+        {
+          "game_id": "6643432",
+          "date": "Feb. 27",
+          "home_away": "AT",
+          "opponent": "St. Cloud State"
+        }
+      ],
+      "opponent_schedule": {
+        "team": "St. Cloud State",
+        "source": "auto",
+        "game_count": 16,
+        "games": [
+          {
+            "game_id": "6643580",
+            "date": "Jan. 1",
+            "home_away": "VS",
+            "opponent": "Alas. Fairbanks"
+          },
+          {
+            "game_id": "6643581",
+            "date": "Jan. 2",
+            "home_away": "VS",
+            "opponent": "Alas. Fairbanks"
+          },
+          {
+            "game_id": "6643427",
+            "date": "Jan. 8",
+            "home_away": "AT",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6643428",
+            "date": "Jan. 9",
+            "home_away": "AT",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6643236",
+            "date": "Jan. 15",
+            "home_away": "VS",
+            "opponent": "{SUP}14{}Miami"
+          },
+          {
+            "game_id": "6643237",
+            "date": "Jan. 16",
+            "home_away": "VS",
+            "opponent": "{SUP}14{}Miami"
+          },
+          {
+            "game_id": "6643514",
+            "date": "Jan. 22",
+            "home_away": "AT",
+            "opponent": "{SUP}18{}Colorado College"
+          },
+          {
+            "game_id": "6643515",
+            "date": "Jan. 23",
+            "home_away": "AT",
+            "opponent": "{SUP}18{}Colorado College"
+          },
+          {
+            "game_id": "6642771",
+            "date": "Feb. 5",
+            "home_away": "AT",
+            "opponent": "{SUP}12{}Western Michigan"
+          },
+          {
+            "game_id": "6642772",
+            "date": "Feb. 6",
+            "home_away": "AT",
+            "opponent": "{SUP}12{}Western Michigan"
+          },
+          {
+            "game_id": "6642737",
+            "date": "Feb. 12",
+            "home_away": "VS",
+            "opponent": "{SUP}10{}Omaha"
+          },
+          {
+            "game_id": "6642738",
+            "date": "Feb. 13",
+            "home_away": "VS",
+            "opponent": "{SUP}10{}Omaha"
+          },
+          {
+            "game_id": "6643343",
+            "date": "Feb. 19",
+            "home_away": "AT",
+            "opponent": "{SUP}6{}Denver"
+          },
+          {
+            "game_id": "6643344",
+            "date": "Feb. 20",
+            "home_away": "AT",
+            "opponent": "{SUP}6{}Denver"
+          },
+          {
+            "game_id": "6643431",
+            "date": "Feb. 26",
+            "home_away": "VS",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6643432",
+            "date": "Feb. 27",
+            "home_away": "VS",
+            "opponent": "St. Thomas"
+          }
+        ]
+      }
+    },
+    "womens_hockey": {
+      "name": "Women's Hockey",
+      "game_count": 16,
+      "games": [
+        {
+          "game_id": "6641339",
+          "date": "Jan. 1",
+          "home_away": "AT",
+          "opponent": "Providence"
+        },
+        {
+          "game_id": "6641340",
+          "date": "Jan. 2",
+          "home_away": "AT",
+          "opponent": "Providence"
+        },
+        {
+          "game_id": "6641438",
+          "date": "Jan. 8",
+          "home_away": "VS",
+          "opponent": "{SUP}2{}Wisconsin"
+        },
+        {
+          "game_id": "6641439",
+          "date": "Jan. 9",
+          "home_away": "VS",
+          "opponent": "{SUP}2{}Wisconsin"
+        },
+        {
+          "game_id": "6641440",
+          "date": "Jan. 15",
+          "home_away": "AT",
+          "opponent": "St. Cloud State"
+        },
+        {
+          "game_id": "6641441",
+          "date": "Jan. 16",
+          "home_away": "AT",
+          "opponent": "St. Cloud State"
+        },
+        {
+          "game_id": "6641442",
+          "date": "Jan. 22",
+          "home_away": "VS",
+          "opponent": "Bemidji St."
+        },
+        {
+          "game_id": "6641443",
+          "date": "Jan. 23",
+          "home_away": "VS",
+          "opponent": "Bemidji St."
+        },
+        {
+          "game_id": "6641444",
+          "date": "Jan. 29",
+          "home_away": "AT",
+          "opponent": "{SUP}4{}Minnesota"
+        },
+        {
+          "game_id": "6641445",
+          "date": "Jan. 30",
+          "home_away": "AT",
+          "opponent": "{SUP}4{}Minnesota"
+        },
+        {
+          "game_id": "6641196",
+          "date": "Feb. 5",
+          "home_away": "AT",
+          "opponent": "Minnesota St."
+        },
+        {
+          "game_id": "6641197",
+          "date": "Feb. 6",
+          "home_away": "VS",
+          "opponent": "Minnesota St."
+        },
+        {
+          "game_id": "6641446",
+          "date": "Feb. 12",
+          "home_away": "AT",
+          "opponent": "{SUP}1{}Ohio St."
+        },
+        {
+          "game_id": "6641447",
+          "date": "Feb. 13",
+          "home_away": "AT",
+          "opponent": "{SUP}1{}Ohio St."
+        },
+        {
+          "game_id": "6641232",
+          "date": "Feb. 19",
+          "home_away": "VS",
+          "opponent": "{SUP}10{}Minnesota Duluth"
+        },
+        {
+          "game_id": "6641233",
+          "date": "Feb. 20",
+          "home_away": "VS",
+          "opponent": "{SUP}10{}Minnesota Duluth"
+        }
+      ],
+      "opponent_schedule": {
+        "team": "{SUP}2{}Wisconsin",
+        "source": "auto",
+        "game_count": 14,
+        "games": [
+          {
+            "game_id": "6641438",
+            "date": "Jan. 8",
+            "home_away": "AT",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6641439",
+            "date": "Jan. 9",
+            "home_away": "AT",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6641190",
+            "date": "Jan. 15",
+            "home_away": "AT",
+            "opponent": "Minnesota St."
+          },
+          {
+            "game_id": "6641191",
+            "date": "Jan. 16",
+            "home_away": "AT",
+            "opponent": "Minnesota St."
+          },
+          {
+            "game_id": "6641770",
+            "date": "Jan. 22",
+            "home_away": "VS",
+            "opponent": "St. Cloud State"
+          },
+          {
+            "game_id": "6641771",
+            "date": "Jan. 23",
+            "home_away": "VS",
+            "opponent": "St. Cloud State"
+          },
+          {
+            "game_id": "6641780",
+            "date": "Jan. 29",
+            "home_away": "AT",
+            "opponent": "Bemidji St."
+          },
+          {
+            "game_id": "6641781",
+            "date": "Jan. 30",
+            "home_away": "AT",
+            "opponent": "Bemidji St."
+          },
+          {
+            "game_id": "6641462",
+            "date": "Feb. 5",
+            "home_away": "VS",
+            "opponent": "{SUP}4{}Minnesota"
+          },
+          {
+            "game_id": "6641463",
+            "date": "Feb. 6",
+            "home_away": "VS",
+            "opponent": "{SUP}4{}Minnesota"
+          },
+          {
+            "game_id": "6641230",
+            "date": "Feb. 12",
+            "home_away": "AT",
+            "opponent": "{SUP}10{}Minnesota Duluth"
+          },
+          {
+            "game_id": "6641231",
+            "date": "Feb. 13",
+            "home_away": "AT",
+            "opponent": "{SUP}10{}Minnesota Duluth"
+          },
+          {
+            "game_id": "6641782",
+            "date": "Feb. 18",
+            "home_away": "VS",
+            "opponent": "{SUP}1{}Ohio St."
+          },
+          {
+            "game_id": "6641783",
+            "date": "Feb. 20",
+            "home_away": "AT",
+            "opponent": "{SUP}1{}Ohio St."
+          }
+        ]
+      }
+    },
+    "mens_basketball": {
+      "name": "Men's Basketball",
+      "game_count": 15,
+      "games": [
+        {
+          "game_id": "6653924",
+          "date": "Jan. 2",
+          "home_away": "VS",
+          "opponent": "St. Olaf"
+        },
+        {
+          "game_id": "6653925",
+          "date": "Jan. 7",
+          "home_away": "VS",
+          "opponent": "North Dakota St."
+        },
+        {
+          "game_id": "6650875",
+          "date": "Jan. 10",
+          "home_away": "VS",
+          "opponent": "North Dakota"
+        },
+        {
+          "game_id": "6653926",
+          "date": "Jan. 16",
+          "home_away": "VS",
+          "opponent": "Omaha"
+        },
+        {
+          "game_id": "6653927",
+          "date": "Jan. 21",
+          "home_away": "AT",
+          "opponent": "Oral Roberts"
+        },
+        {
+          "game_id": "6653928",
+          "date": "Jan. 23",
+          "home_away": "AT",
+          "opponent": "Kansas City"
+        },
+        {
+          "game_id": "6651972",
+          "date": "Jan. 28",
+          "home_away": "VS",
+          "opponent": "South Dakota St."
+        },
+        {
+          "game_id": "6650749",
+          "date": "Jan. 30",
+          "home_away": "VS",
+          "opponent": "South Dakota"
+        },
+        {
+          "game_id": "6650885",
+          "date": "Feb. 4",
+          "home_away": "AT",
+          "opponent": "North Dakota"
+        },
+        {
+          "game_id": "6655290",
+          "date": "Feb. 6",
+          "home_away": "AT",
+          "opponent": "North Dakota St."
+        },
+        {
+          "game_id": "6653929",
+          "date": "Feb. 13",
+          "home_away": "AT",
+          "opponent": "Omaha"
+        },
+        {
+          "game_id": "6653930",
+          "date": "Feb. 18",
+          "home_away": "VS",
+          "opponent": "Kansas City"
+        },
+        {
+          "game_id": "6653931",
+          "date": "Feb. 21",
+          "home_away": "VS",
+          "opponent": "Oral Roberts"
+        },
+        {
+          "game_id": "6650761",
+          "date": "Feb. 25",
+          "home_away": "AT",
+          "opponent": "South Dakota"
+        },
+        {
+          "game_id": "6651984",
+          "date": "Feb. 27",
+          "home_away": "AT",
+          "opponent": "South Dakota St."
+        }
+      ],
+      "opponent_schedule": {
+        "team": "St. Olaf",
+        "source": "auto",
+        "game_count": 14,
+        "games": [
+          {
+            "game_id": "6653924",
+            "date": "Jan. 2",
+            "home_away": "AT",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6660473",
+            "date": "Jan. 6",
+            "home_away": "AT",
+            "opponent": "Augsburg"
+          },
+          {
+            "game_id": "6671983",
+            "date": "Jan. 9",
+            "home_away": "VS",
+            "opponent": "Macalester"
+          },
+          {
+            "game_id": "6671498",
+            "date": "Jan. 13",
+            "home_away": "VS",
+            "opponent": "Saint Mary's (MN)"
+          },
+          {
+            "game_id": "6671752",
+            "date": "Jan. 16",
+            "home_away": "AT",
+            "opponent": "Hamline"
+          },
+          {
+            "game_id": "6660474",
+            "date": "Jan. 20",
+            "home_away": "AT",
+            "opponent": "Carleton"
+          },
+          {
+            "game_id": "6660475",
+            "date": "Jan. 27",
+            "home_away": "VS",
+            "opponent": "Carleton"
+          },
+          {
+            "game_id": "6669246",
+            "date": "Jan. 30",
+            "home_away": "VS",
+            "opponent": "Saint John's (MN)"
+          },
+          {
+            "game_id": "6660476",
+            "date": "Feb. 3",
+            "home_away": "VS",
+            "opponent": "Gustavus Adolphus"
+          },
+          {
+            "game_id": "6671987",
+            "date": "Feb. 6",
+            "home_away": "AT",
+            "opponent": "Macalester"
+          },
+          {
+            "game_id": "6671507",
+            "date": "Feb. 10",
+            "home_away": "AT",
+            "opponent": "Saint Mary's (MN)"
+          },
+          {
+            "game_id": "6660477",
+            "date": "Feb. 13",
+            "home_away": "AT",
+            "opponent": "Bethel (MN)"
+          },
+          {
+            "game_id": "6660478",
+            "date": "Feb. 17",
+            "home_away": "VS",
+            "opponent": "Augsburg"
+          },
+          {
+            "game_id": "6671754",
+            "date": "Feb. 20",
+            "home_away": "VS",
+            "opponent": "Hamline"
+          }
+        ]
+      }
+    },
+    "womens_basketball": {
+      "name": "Women's Basketball",
+      "game_count": 16,
+      "games": [
+        {
+          "game_id": "6660851",
+          "date": "Dec. 28",
+          "home_away": "VS",
+          "opponent": "Wis.-Superior"
+        },
+        {
+          "game_id": "6660673",
+          "date": "Jan. 2",
+          "home_away": "AT",
+          "opponent": "Gonzaga"
+        },
+        {
+          "game_id": "6649078",
+          "date": "Jan. 7",
+          "home_away": "AT",
+          "opponent": "North Dakota St."
+        },
+        {
+          "game_id": "6648267",
+          "date": "Jan. 9",
+          "home_away": "AT",
+          "opponent": "North Dakota"
+        },
+        {
+          "game_id": "6660865",
+          "date": "Jan. 16",
+          "home_away": "AT",
+          "opponent": "Omaha"
+        },
+        {
+          "game_id": "6660866",
+          "date": "Jan. 21",
+          "home_away": "VS",
+          "opponent": "Oral Roberts"
+        },
+        {
+          "game_id": "6652045",
+          "date": "Jan. 24",
+          "home_away": "VS",
+          "opponent": "Kansas City"
+        },
+        {
+          "game_id": "6666909",
+          "date": "Jan. 28",
+          "home_away": "AT",
+          "opponent": "South Dakota St."
+        },
+        {
+          "game_id": "6646207",
+          "date": "Jan. 30",
+          "home_away": "AT",
+          "opponent": "South Dakota"
+        },
+        {
+          "game_id": "6648272",
+          "date": "Feb. 4",
+          "home_away": "VS",
+          "opponent": "North Dakota"
+        },
+        {
+          "game_id": "6649089",
+          "date": "Feb. 7",
+          "home_away": "VS",
+          "opponent": "North Dakota St."
+        },
+        {
+          "game_id": "6660867",
+          "date": "Feb. 13",
+          "home_away": "VS",
+          "opponent": "Omaha"
+        },
+        {
+          "game_id": "6652051",
+          "date": "Feb. 18",
+          "home_away": "AT",
+          "opponent": "Kansas City"
+        },
+        {
+          "game_id": "6660868",
+          "date": "Feb. 20",
+          "home_away": "AT",
+          "opponent": "Oral Roberts"
+        },
+        {
+          "game_id": "6646217",
+          "date": "Feb. 25",
+          "home_away": "VS",
+          "opponent": "South Dakota"
+        },
+        {
+          "game_id": "6660658",
+          "date": "Feb. 27",
+          "home_away": "VS",
+          "opponent": "South Dakota St."
+        }
+      ],
+      "opponent_schedule": {
+        "team": "Wis.-Superior",
+        "source": "auto",
+        "game_count": 14,
+        "games": [
+          {
+            "game_id": "6660851",
+            "date": "Dec. 28",
+            "home_away": "AT",
+            "opponent": "St. Thomas"
+          },
+          {
+            "game_id": "6671564",
+            "date": "Jan. 2",
+            "home_away": "VS",
+            "opponent": "Minn.-Morris"
+          },
+          {
+            "game_id": "6671566",
+            "date": "Jan. 6",
+            "home_away": "VS",
+            "opponent": "North Central (MN)"
+          },
+          {
+            "game_id": "6671567",
+            "date": "Jan. 9",
+            "home_away": "AT",
+            "opponent": "Bethany Lutheran"
+          },
+          {
+            "game_id": "6671568",
+            "date": "Jan. 16",
+            "home_away": "VS",
+            "opponent": "Martin Luther"
+          },
+          {
+            "game_id": "6671569",
+            "date": "Jan. 20",
+            "home_away": "AT",
+            "opponent": "Northwestern-St. Paul"
+          },
+          {
+            "game_id": "6671570",
+            "date": "Jan. 23",
+            "home_away": "AT",
+            "opponent": "Minn.-Morris"
+          },
+          {
+            "game_id": "6671571",
+            "date": "Jan. 27",
+            "home_away": "VS",
+            "opponent": "Crown (MN)"
+          },
+          {
+            "game_id": "6671572",
+            "date": "Jan. 30",
+            "home_away": "VS",
+            "opponent": "Bethany Lutheran"
+          },
+          {
+            "game_id": "6671574",
+            "date": "Feb. 3",
+            "home_away": "AT",
+            "opponent": "North Central (MN)"
+          },
+          {
+            "game_id": "6671576",
+            "date": "Feb. 6",
+            "home_away": "VS",
+            "opponent": "Northwestern-St. Paul"
+          },
+          {
+            "game_id": "6671578",
+            "date": "Feb. 10",
+            "home_away": "AT",
+            "opponent": "Crown (MN)"
+          },
+          {
+            "game_id": "6671579",
+            "date": "Feb. 17",
+            "home_away": "VS",
+            "opponent": "Minn.-Morris"
+          },
+          {
+            "game_id": "6671580",
+            "date": "Feb. 20",
+            "home_away": "AT",
+            "opponent": "Martin Luther"
+          }
+        ]
+      }
+    },
+    "baseball": {
+      "name": "Baseball",
+      "game_count": 8,
+      "games": [
+        {
+          "game_id": "ph_bb_1",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 1"
+        },
+        {
+          "game_id": "ph_bb_2",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 2"
+        },
+        {
+          "game_id": "ph_bb_3",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 3"
+        },
+        {
+          "game_id": "ph_bb_4",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 4"
+        },
+        {
+          "game_id": "ph_bb_5",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 5"
+        },
+        {
+          "game_id": "ph_bb_6",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 6"
+        },
+        {
+          "game_id": "ph_bb_7",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 7"
+        },
+        {
+          "game_id": "ph_bb_8",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 8"
+        }
+      ],
+      "opponent_schedule": {
+        "team": "Placeholder Opponent",
+        "source": "placeholder",
+        "game_count": 8,
+        "games": [
+          {
+            "game_id": "ph_bb_opp_1",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 1"
+          },
+          {
+            "game_id": "ph_bb_opp_2",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 2"
+          },
+          {
+            "game_id": "ph_bb_opp_3",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 3"
+          },
+          {
+            "game_id": "ph_bb_opp_4",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 4"
+          },
+          {
+            "game_id": "ph_bb_opp_5",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 5"
+          },
+          {
+            "game_id": "ph_bb_opp_6",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 6"
+          },
+          {
+            "game_id": "ph_bb_opp_7",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 7"
+          },
+          {
+            "game_id": "ph_bb_opp_8",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 8"
+          }
+        ],
+        "note": "Placeholder data for graphics mapping."
+      }
+    },
+    "softball": {
+      "name": "Softball",
+      "game_count": 8,
+      "games": [
+        {
+          "game_id": "ph_sb_1",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 1"
+        },
+        {
+          "game_id": "ph_sb_2",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 2"
+        },
+        {
+          "game_id": "ph_sb_3",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 3"
+        },
+        {
+          "game_id": "ph_sb_4",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 4"
+        },
+        {
+          "game_id": "ph_sb_5",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 5"
+        },
+        {
+          "game_id": "ph_sb_6",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 6"
+        },
+        {
+          "game_id": "ph_sb_7",
+          "date": "TBD",
+          "home_away": "VS",
+          "opponent": "Placeholder Game 7"
+        },
+        {
+          "game_id": "ph_sb_8",
+          "date": "TBD",
+          "home_away": "AT",
+          "opponent": "Placeholder Game 8"
+        }
+      ],
+      "opponent_schedule": {
+        "team": "Placeholder Opponent",
+        "source": "placeholder",
+        "game_count": 8,
+        "games": [
+          {
+            "game_id": "ph_sb_opp_1",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 1"
+          },
+          {
+            "game_id": "ph_sb_opp_2",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 2"
+          },
+          {
+            "game_id": "ph_sb_opp_3",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 3"
+          },
+          {
+            "game_id": "ph_sb_opp_4",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 4"
+          },
+          {
+            "game_id": "ph_sb_opp_5",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 5"
+          },
+          {
+            "game_id": "ph_sb_opp_6",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 6"
+          },
+          {
+            "game_id": "ph_sb_opp_7",
+            "date": "TBD",
+            "home_away": "VS",
+            "opponent": "Placeholder Game 7"
+          },
+          {
+            "game_id": "ph_sb_opp_8",
+            "date": "TBD",
+            "home_away": "AT",
+            "opponent": "Placeholder Game 8"
+          }
+        ],
+        "note": "Placeholder data for graphics mapping."
+      }
+    }
+  }
+}

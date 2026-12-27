@@ -1,0 +1,1068 @@
+{
+  "last_scan": "2026-12-27T16:03:52+00:00",
+  "last_updated": "2026-12-24T16:23:15+00:00",
+  "generated_at": "2026-12-27T16:03:52+00:00",
+  "sports": {
+    "wsoc": {
+      "status": "ok",
+      "id": "wsoc",
+      "name": "Summit League Women's Soccer",
+      "source": "https://thesummitleague.org/standings.aspx?path=wsoc",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Oral Roberts",
+          "acronym": "ORU",
+          "conf": "8-0-2",
+          "ovr": "17-2-4",
+          "cpts": "26"
+        },
+        {
+          "rank": 2,
+          "team": "North Dakota State",
+          "acronym": "NDSU",
+          "conf": "5-3-2",
+          "ovr": "8-7-6",
+          "cpts": "17"
+        },
+        {
+          "rank": 3,
+          "team": "South Dakota State",
+          "acronym": "SDSU",
+          "conf": "5-3-2",
+          "ovr": "10-6-3",
+          "cpts": "17"
+        },
+        {
+          "rank": 4,
+          "team": "South Dakota",
+          "acronym": "USD",
+          "conf": "3-4-3",
+          "ovr": "6-8-6",
+          "cpts": "12"
+        },
+        {
+          "rank": 5,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "3-4-3",
+          "ovr": "4-8-7",
+          "cpts": "12"
+        },
+        {
+          "rank": 6,
+          "team": "North Dakota",
+          "acronym": "UND",
+          "conf": "3-6-1",
+          "ovr": "6-9-2",
+          "cpts": "10"
+        },
+        {
+          "rank": 7,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "3-6-1",
+          "ovr": "5-12-2",
+          "cpts": "10"
+        },
+        {
+          "rank": 8,
+          "team": "Kansas City",
+          "acronym": "UMKC",
+          "conf": "1-5-4",
+          "ovr": "2-11-5",
+          "cpts": "7"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-11-26T04:49:06+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "msoc": {
+      "status": "ok",
+      "id": "msoc",
+      "name": "Summit League Men's Soccer",
+      "source": "https://thesummitleague.org/standings.aspx?path=msoc",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Kansas City",
+          "acronym": "UMKC",
+          "conf": "4-1",
+          "ovr": "12-3-5",
+          "cpts": "12"
+        },
+        {
+          "rank": 2,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "3-1-1",
+          "ovr": "12-5-3",
+          "cpts": "10"
+        },
+        {
+          "rank": 3,
+          "team": "UMass",
+          "acronym": "UM",
+          "conf": "2-2-1",
+          "ovr": "6-8-3",
+          "cpts": "7"
+        },
+        {
+          "rank": 4,
+          "team": "Oral Roberts",
+          "acronym": "ORU",
+          "conf": "1-2-2",
+          "ovr": "3-7-6",
+          "cpts": "5"
+        },
+        {
+          "rank": 5,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "1-3-1",
+          "ovr": "5-9-5",
+          "cpts": "4"
+        },
+        {
+          "rank": 6,
+          "team": "Delaware",
+          "acronym": "UD",
+          "conf": "0-2-3",
+          "ovr": "8-5-6",
+          "cpts": "3"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-06T17:36:37+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "pfl": {
+      "status": "ok",
+      "id": "pfl",
+      "name": "Pioneer Football League",
+      "source": "https://pioneer-football.org/standings.aspx?standings=19",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Butler",
+          "acronym": "BUT",
+          "conf": "7-1",
+          "ovr": "10-2"
+        },
+        {
+          "rank": 2,
+          "team": "Dayton",
+          "acronym": "DAY",
+          "conf": "7-1",
+          "ovr": "10-2"
+        },
+        {
+          "rank": 3,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "6-2",
+          "ovr": "9-3"
+        },
+        {
+          "rank": 4,
+          "team": "San Diego",
+          "acronym": "SAND",
+          "conf": "5-3",
+          "ovr": "6-5"
+        },
+        {
+          "rank": 5,
+          "team": "Marist",
+          "acronym": "MARI",
+          "conf": "5-3",
+          "ovr": "6-6"
+        },
+        {
+          "rank": 6,
+          "team": "Valparaiso",
+          "acronym": "VALPO",
+          "conf": "4-4",
+          "ovr": "5-6"
+        },
+        {
+          "rank": 7,
+          "team": "Presbyterian",
+          "acronym": "PC",
+          "conf": "3-5",
+          "ovr": "4-7"
+        },
+        {
+          "rank": 8,
+          "team": "Drake",
+          "acronym": "DRA",
+          "conf": "3-5",
+          "ovr": "3-8"
+        },
+        {
+          "rank": 9,
+          "team": "Davidson",
+          "acronym": "DC",
+          "conf": "2-6",
+          "ovr": "4-8"
+        },
+        {
+          "rank": 10,
+          "team": "Morehead State",
+          "acronym": "MOSU",
+          "conf": "2-6",
+          "ovr": "3-9"
+        },
+        {
+          "rank": 11,
+          "team": "Stetson",
+          "acronym": "STET",
+          "conf": "0-8",
+          "ovr": "1-11"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-11-29T02:59:07+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "wvball": {
+      "status": "ok",
+      "id": "wvball",
+      "name": "Summit League Women's Volleyball",
+      "source": "https://thesummitleague.org/standings.aspx?path=wvball",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "South Dakota",
+          "acronym": "USD",
+          "conf": "13-1",
+          "ovr": "21-6"
+        },
+        {
+          "rank": 2,
+          "team": "South Dakota State",
+          "acronym": "SDSU",
+          "conf": "11-3",
+          "ovr": "17-10"
+        },
+        {
+          "rank": 3,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "10-4",
+          "ovr": "13-12"
+        },
+        {
+          "rank": 4,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "7-7",
+          "ovr": "13-12"
+        },
+        {
+          "rank": 5,
+          "team": "North Dakota State",
+          "acronym": "NDSU",
+          "conf": "7-7",
+          "ovr": "16-10"
+        },
+        {
+          "rank": 6,
+          "team": "Kansas City",
+          "acronym": "UMKC",
+          "conf": "6-8",
+          "ovr": "12-15"
+        },
+        {
+          "rank": 7,
+          "team": "North Dakota",
+          "acronym": "UND",
+          "conf": "2-12",
+          "ovr": "8-17"
+        },
+        {
+          "rank": 8,
+          "team": "Oral Roberts",
+          "acronym": "ORU",
+          "conf": "0-14",
+          "ovr": "6-19"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-11-26T04:49:06+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "whockey": {
+      "status": "ok",
+      "id": "whockey",
+      "name": "WCHA Women's Ice Hockey",
+      "source": "https://wcha.com/standings.aspx?path=whockey",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Ohio State",
+          "acronym": "OHIOST",
+          "conf": "13-1-0",
+          "ovr": "17-1-0",
+          "pts": "39"
+        },
+        {
+          "rank": 2,
+          "team": "Wisconsin",
+          "acronym": "WISC",
+          "conf": "12-2-0",
+          "ovr": "18-2-0",
+          "pts": "36"
+        },
+        {
+          "rank": 3,
+          "team": "Minnesota",
+          "acronym": "MINNES",
+          "conf": "11-3-0",
+          "ovr": "16-4-0",
+          "pts": "32"
+        },
+        {
+          "rank": 4,
+          "team": "Minnesota Duluth",
+          "acronym": "MNDULU",
+          "conf": "7-7-0",
+          "ovr": "10-8-0",
+          "pts": "22"
+        },
+        {
+          "rank": 5,
+          "team": "St. Cloud State",
+          "acronym": "STCLOU",
+          "conf": "6-8-0",
+          "ovr": "8-12-0",
+          "pts": "17"
+        },
+        {
+          "rank": 6,
+          "team": "St. Thomas",
+          "acronym": "STTHMN",
+          "conf": "3-11-0",
+          "ovr": "7-11-0",
+          "pts": "11"
+        },
+        {
+          "rank": 7,
+          "team": "Minnesota State",
+          "acronym": "MNSTMK",
+          "conf": "2-12-0",
+          "ovr": "6-12-1",
+          "pts": "6"
+        },
+        {
+          "rank": 8,
+          "team": "Bemidji State",
+          "acronym": "BEMIDJI",
+          "conf": "2-12-0",
+          "ovr": "4-14-0",
+          "pts": "5"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-13T01:07:24+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "uscho_womens_poll": {
+      "status": "ok",
+      "id": "uscho_womens_poll",
+      "name": "USCHO Women's Division I Ice Hockey Poll",
+      "source": "https://www.uscho.com/rankings/d-i-womens-poll",
+      "poll_date": "December 14, 2026",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Ohio State",
+          "record": "17-1-0",
+          "pts": "300 (20)",
+          "last_poll": "1",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 2,
+          "team": "Wisconsin",
+          "record": "18-2-0",
+          "pts": "280",
+          "last_poll": "2",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 3,
+          "team": "Clarkson",
+          "record": "19-3-0",
+          "pts": "252",
+          "last_poll": "3",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 4,
+          "team": "Minnesota",
+          "record": "16-4-0",
+          "pts": "245",
+          "last_poll": "4",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 5,
+          "team": "Northeastern",
+          "record": "15-2-2",
+          "pts": "222",
+          "last_poll": "5",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 6,
+          "team": "Connecticut",
+          "record": "13-4-3",
+          "pts": "194",
+          "last_poll": "6",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 7,
+          "team": "Penn State",
+          "record": "16-5-0",
+          "pts": "176",
+          "last_poll": "8",
+          "trend": "+1",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 8,
+          "team": "Quinnipiac",
+          "record": "14-5-1",
+          "pts": "154",
+          "last_poll": "9",
+          "trend": "+1",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 9,
+          "team": "Princeton",
+          "record": "11-5-0",
+          "pts": "146",
+          "last_poll": "7",
+          "trend": "-2",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 10,
+          "team": "Minnesota Duluth",
+          "record": "10-8-0",
+          "pts": "113",
+          "last_poll": "10",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 11,
+          "team": "Cornell",
+          "record": "8-6-2",
+          "pts": "102",
+          "last_poll": "11",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 12,
+          "team": "Yale",
+          "record": "8-4-2",
+          "pts": "82",
+          "last_poll": "12",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 13,
+          "team": "Mercyhurst",
+          "record": "14-5-3",
+          "pts": "58",
+          "last_poll": "13",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 14,
+          "team": "Brown",
+          "record": "10-4-1",
+          "pts": "32",
+          "last_poll": "15",
+          "trend": "+1",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 15,
+          "team": "Colgate",
+          "record": "10-9-0",
+          "pts": "29",
+          "last_poll": "14",
+          "trend": "-1",
+          "trend_dir": "down"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-14T17:38:52+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "mhockey": {
+      "status": "ok",
+      "id": "mhockey",
+      "name": "NCHC Men's Ice Hockey",
+      "source": "https://nchchockey.com/standings.aspx?path=mhockey",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Minnesota Duluth",
+          "acronym": "UMD",
+          "conf": "7-2-1",
+          "ovr": "13-4-3",
+          "gp": "10",
+          "pts": "21",
+          "ow_ol_sw": "1-0-0"
+        },
+        {
+          "rank": 2,
+          "team": "Denver",
+          "acronym": "DU",
+          "conf": "6-2-2",
+          "ovr": "12-5-3",
+          "gp": "10",
+          "pts": "21",
+          "ow_ol_sw": "2-2-1"
+        },
+        {
+          "rank": 3,
+          "team": "North Dakota",
+          "acronym": "UND",
+          "conf": "6-2-2",
+          "ovr": "11-6-2",
+          "gp": "10",
+          "pts": "21",
+          "ow_ol_sw": "1-1-1"
+        },
+        {
+          "rank": 4,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "6-3-1",
+          "ovr": "11-5-2",
+          "gp": "10",
+          "pts": "20",
+          "ow_ol_sw": "0-0-1"
+        },
+        {
+          "rank": 5,
+          "team": "Miami",
+          "acronym": "MIA",
+          "conf": "5-5-0",
+          "ovr": "12-6-0",
+          "gp": "10",
+          "pts": "16",
+          "ow_ol_sw": "0-1-0"
+        },
+        {
+          "rank": 6,
+          "team": "Western Michigan",
+          "acronym": "WMU",
+          "conf": "4-4-2",
+          "ovr": "10-5-2",
+          "gp": "10",
+          "pts": "14",
+          "ow_ol_sw": "2-0-2"
+        },
+        {
+          "rank": 7,
+          "team": "Colorado College",
+          "acronym": "CC",
+          "conf": "4-6-0",
+          "ovr": "11-8-1",
+          "gp": "10",
+          "pts": "13",
+          "ow_ol_sw": "0-1-0"
+        },
+        {
+          "rank": 8,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "3-6-1",
+          "ovr": "8-9-1",
+          "gp": "10",
+          "pts": "10",
+          "ow_ol_sw": "1-0-1"
+        },
+        {
+          "rank": 9,
+          "team": "Arizona State",
+          "acronym": "ASU",
+          "conf": "2-7-1",
+          "ovr": "8-9-1",
+          "gp": "10",
+          "pts": "9",
+          "ow_ol_sw": "0-2-0"
+        },
+        {
+          "rank": 10,
+          "team": "St. Cloud State",
+          "acronym": "SCSU",
+          "conf": "1-7-2",
+          "ovr": "4-11-3",
+          "gp": "10",
+          "pts": "5",
+          "ow_ol_sw": "0-0-0"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-17T15:47:09+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "uscho_mens_poll": {
+      "status": "ok",
+      "id": "uscho_mens_poll",
+      "name": "USCHO Men's Division I Ice Hockey Poll",
+      "source": "https://www.uscho.com/rankings/d-i-mens-poll",
+      "poll_date": "December 14, 2026",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Providence",
+          "record": "14-2-0",
+          "pts": "967 (32)",
+          "last_poll": "2",
+          "trend": "+1",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 2,
+          "team": "Wisconsin",
+          "record": "14-2-2",
+          "pts": "927 (11)",
+          "last_poll": "1",
+          "trend": "-1",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 3,
+          "team": "Michigan",
+          "record": "13-4-0",
+          "pts": "898 (3)",
+          "last_poll": "3",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 4,
+          "team": "Minnesota Duluth",
+          "record": "13-4-3",
+          "pts": "849 (2)",
+          "last_poll": "4",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 5,
+          "team": "Dartmouth",
+          "record": "10-1-1",
+          "pts": "814 (2)",
+          "last_poll": "5",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 6,
+          "team": "Denver",
+          "record": "12-5-3",
+          "pts": "718",
+          "last_poll": "7",
+          "trend": "+1",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 7,
+          "team": "Augustana",
+          "record": "13-2-3",
+          "pts": "628",
+          "last_poll": "6",
+          "trend": "-1",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 8,
+          "team": "Quinnipiac",
+          "record": "12-4-1",
+          "pts": "614",
+          "last_poll": "11",
+          "trend": "+3",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 9,
+          "team": "North Dakota",
+          "record": "11-6-2",
+          "pts": "581",
+          "last_poll": "8",
+          "trend": "-1",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 10,
+          "team": "Omaha",
+          "record": "11-5-2",
+          "pts": "558",
+          "last_poll": "14",
+          "trend": "+4",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 11,
+          "team": "Michigan State",
+          "record": "10-5-1",
+          "pts": "511",
+          "last_poll": "9",
+          "trend": "-2",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 12,
+          "team": "Western Michigan",
+          "record": "10-5-2",
+          "pts": "483",
+          "last_poll": "10",
+          "trend": "-2",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 13,
+          "team": "Merrimack",
+          "record": "12-4-2",
+          "pts": "424",
+          "last_poll": "15",
+          "trend": "+2",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 14,
+          "team": "Miami",
+          "record": "12-6-0",
+          "pts": "367",
+          "last_poll": "13",
+          "trend": "-1",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 15,
+          "team": "Michigan Tech",
+          "record": "10-5-3",
+          "pts": "257",
+          "last_poll": "12",
+          "trend": "-3",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 16,
+          "team": "Boston College",
+          "record": "9-6-2",
+          "pts": "218",
+          "last_poll": "17",
+          "trend": "+1",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 17,
+          "team": "Northeastern",
+          "record": "9-6-1",
+          "pts": "183",
+          "last_poll": "19",
+          "trend": "+2",
+          "trend_dir": "up"
+        },
+        {
+          "rank": 18,
+          "team": "Colorado College",
+          "record": "11-8-1",
+          "pts": "162",
+          "last_poll": "18",
+          "trend": "=",
+          "trend_dir": "same"
+        },
+        {
+          "rank": 19,
+          "team": "Army",
+          "record": "11-5-0",
+          "pts": "105",
+          "last_poll": "16",
+          "trend": "-3",
+          "trend_dir": "down"
+        },
+        {
+          "rank": 20,
+          "team": "Boston University",
+          "record": "10-9-1",
+          "pts": "91",
+          "last_poll": "20",
+          "trend": "=",
+          "trend_dir": "same"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-14T17:38:52+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "wbball": {
+      "status": "ok",
+      "id": "wbball",
+      "name": "Summit League Women's Basketball",
+      "source": "https://thesummitleague.org/standings.aspx?path=wbball",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "South Dakota State",
+          "acronym": "SDSU",
+          "conf": "0-0",
+          "ovr": "9-5"
+        },
+        {
+          "rank": 2,
+          "team": "South Dakota",
+          "acronym": "USD",
+          "conf": "0-0",
+          "ovr": "9-6"
+        },
+        {
+          "rank": 3,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "0-0",
+          "ovr": "7-6"
+        },
+        {
+          "rank": 4,
+          "team": "North Dakota State",
+          "acronym": "NDSU",
+          "conf": "0-0",
+          "ovr": "6-7"
+        },
+        {
+          "rank": 5,
+          "team": "Kansas City",
+          "acronym": "UMKC",
+          "conf": "0-0",
+          "ovr": "6-9"
+        },
+        {
+          "rank": 6,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "0-0",
+          "ovr": "6-9"
+        },
+        {
+          "rank": 7,
+          "team": "North Dakota",
+          "acronym": "UND",
+          "conf": "0-0",
+          "ovr": "4-7"
+        },
+        {
+          "rank": 8,
+          "team": "Oral Roberts",
+          "acronym": "ORU",
+          "conf": "0-0",
+          "ovr": "4-10"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-23T16:49:25+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "mbball": {
+      "status": "ok",
+      "id": "mbball",
+      "name": "Summit League Men's Basketball",
+      "source": "https://thesummitleague.org/standings.aspx?path=mbball",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "South Dakota State",
+          "acronym": "SDSU",
+          "conf": "0-0",
+          "ovr": "11-4"
+        },
+        {
+          "rank": 2,
+          "team": "Kansas City",
+          "acronym": "UMKC",
+          "conf": "0-0",
+          "ovr": "9-7"
+        },
+        {
+          "rank": 3,
+          "team": "Oral Roberts",
+          "acronym": "ORU",
+          "conf": "0-0",
+          "ovr": "7-6"
+        },
+        {
+          "rank": 4,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "0-0",
+          "ovr": "9-8"
+        },
+        {
+          "rank": 5,
+          "team": "North Dakota",
+          "acronym": "UND",
+          "conf": "0-0",
+          "ovr": "8-8"
+        },
+        {
+          "rank": 6,
+          "team": "South Dakota",
+          "acronym": "USD",
+          "conf": "0-0",
+          "ovr": "8-8"
+        },
+        {
+          "rank": 7,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "0-0",
+          "ovr": "6-9"
+        },
+        {
+          "rank": 8,
+          "team": "North Dakota State",
+          "acronym": "NDSU",
+          "conf": "0-0",
+          "ovr": "5-12"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-23T16:49:25+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "softball": {
+      "status": "ok",
+      "id": "softball",
+      "name": "Summit League Softball",
+      "source": "https://thesummitleague.org/standings.aspx?path=softball",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Kansas City",
+          "acronym": "UMKC",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 2,
+          "team": "North Dakota",
+          "acronym": "UND",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 3,
+          "team": "North Dakota State",
+          "acronym": "NDSU",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 4,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 5,
+          "team": "South Dakota",
+          "acronym": "USD",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 6,
+          "team": "South Dakota State",
+          "acronym": "SDSU",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 7,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "0-0",
+          "ovr": "0-0"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-24T16:23:15+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    },
+    "baseball": {
+      "status": "ok",
+      "id": "baseball",
+      "name": "Summit League Baseball",
+      "source": "https://thesummitleague.org/standings.aspx?path=baseball",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "North Dakota State",
+          "acronym": "NDSU",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 2,
+          "team": "Northern Colorado",
+          "acronym": "UNC",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 3,
+          "team": "Omaha",
+          "acronym": "OMA",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 4,
+          "team": "Oral Roberts",
+          "acronym": "ORU",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 5,
+          "team": "South Dakota State",
+          "acronym": "SDSU",
+          "conf": "0-0",
+          "ovr": "0-0"
+        },
+        {
+          "rank": 6,
+          "team": "St. Thomas",
+          "acronym": "UST",
+          "conf": "0-0",
+          "ovr": "0-0"
+        }
+      ],
+      "last_scan": "2026-12-27T16:03:52+00:00",
+      "last_updated": "2026-12-01T08:56:52+00:00",
+      "updated_at": "2026-12-27T16:03:52+00:00"
+    }
+  }
+}
