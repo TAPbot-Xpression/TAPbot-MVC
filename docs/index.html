@@ -360,7 +360,7 @@
   <main class="bank" id="utilityBank"></main>
 
   <footer>
-    <a id="repoLink" href="https://github.com/TAPbot-Xpression/TAPbot" target="_blank" rel="noopener noreferrer">
+    <a id="repoLink" href="https://github.com/TAPbot-Xpression/TAPbot-MVC" target="_blank" rel="noopener noreferrer">
       TAPbot - Developed by St. Thomas Athletics - Hosted on GitHub
     </a>
   </footer>
@@ -369,7 +369,7 @@
 
 <script>
   // ══ HUB SITE CONFIGURATION ══════════════════════════════════════════════
-  const REPO_URL = 'https://github.com/TAPbot-Xpression/TAPbot';
+  const REPO_URL = 'https://github.com/TAPbot-Xpression/TAPbot-MVC';
 
   // Tally light thresholds, based on SCAN age (hours).
   //   age <= SCAN_FRESH_HOURS                      -> green
@@ -397,8 +397,8 @@
     },
     {
       name: 'Basketball',
-      league: "Men's & Women's Basketball · Summit League",
-      detail: '16 programs + Non Conf',
+      league: "Men's & Women's Basketball · Missouri Valley Conference",
+      detail: '13 MBB + Non Conf | 13 WBB + Non Conf',
       href: 'basketball/',
       statusFile: 'basketball/last_scan.json',
       fallbackStatusFile: 'basketball/st_thomas_men.json',
@@ -406,8 +406,8 @@
     },
     {
       name: 'Diamond Sports',
-      league: 'Baseball & Softball · Summit League',
-      detail: '6 BSB + Non Conf | 7 SB + Non Conf',
+      league: 'Baseball & Softball · Missouri Valley Conference',
+      detail: '11 BSB + Non Conf | 13 SB + Non Conf',
       href: 'diamondsports/',
       statusFile: 'diamondsports/last_scan.json',
       fallbackStatusFile: 'diamondsports/st_thomas_baseball.json',
@@ -415,8 +415,8 @@
     },
     {
       name: 'Volleyball',
-      league: "Women's Volleyball · Summit League",
-      detail: '8 programs + Non Conf',
+      league: "Women's Volleyball · Missouri Valley Conference",
+      detail: '13 programs + Non Conf',
       href: 'volleyball/',
       statusFile: 'volleyball/last_scan.json',
       fallbackStatusFile: 'volleyball/st_thomas_wvball.json',
@@ -433,10 +433,11 @@
     },
     {
       name: 'Soccer',
-      league: "Men's & Women's Soccer · Summit League",
-      detail: 'Coming soon · Scraper in development',
-      href: '#',
-      isPlaceholder: true,
+      league: "Men's & Women's Soccer · Missouri Valley Conference",
+      detail: '10 MSOC + Non Conf | 11 WSOC + Non Conf',
+      href: 'soccer/',
+      statusFile: 'soccer/last_scan.json',
+      fallbackStatusFile: 'soccer/st_thomas_msoccer.json',
       seasonMonths: [8, 9, 10, 11]
     }
   ];
@@ -565,7 +566,8 @@
     const t = card.querySelector('.tally');
     t.dataset.state = state;
     t.querySelector('.tally-text').innerHTML = html;
-    if (title) t.title = title; else t.removeAttribute('title');
+    if (title) t.title = title;
+    else t.removeAttribute('title');
   }
 
   function scanDataHtml(scanAge, updatedAge, legacy) {
