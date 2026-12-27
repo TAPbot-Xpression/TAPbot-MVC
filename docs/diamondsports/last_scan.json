@@ -1,0 +1,22 @@
+{
+  "sport": "diamondsports",
+  "last_scan": "2026-12-27T20:29:42.868365+00:00",
+  "last_updated": "2026-12-27T20:29:42.791072+00:00",
+  "teams_updated": [
+    "kansas_city_softball",
+    "non_conf_baseball",
+    "non_conf_softball",
+    "north_dakota_softball",
+    "north_dakota_state_baseball",
+    "north_dakota_state_softball",
+    "northern_colorado_baseball",
+    "omaha_baseball",
+    "omaha_softball",
+    "oral_roberts_baseball",
+    "south_dakota_softball",
+    "south_dakota_state_baseball",
+    "south_dakota_state_softball",
+    "st_thomas_baseball",
+    "st_thomas_softball"
+  ]
+}
