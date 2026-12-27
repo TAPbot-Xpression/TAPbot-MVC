@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scrapers/diamondsports/scrape_diamond_sports.py
-Unified multi-school scraper for Summit League baseball AND softball stats & rosters.
+Unified multi-school scraper for Missouri Valley Conference baseball AND softball stats & rosters.
 
 Site styles ("type" in TEAMS):
   - "sidearm"       NEW STYLE   (Nuxt data first, HTML table fallback)
@@ -67,9 +67,149 @@ PITCHING_FIELDS = ["ERA", "WHIP", "W-L", "IP", "SO"]
 # Position given to a pitcher when the roster doesn't supply one (set per sport)
 _DEFAULT_PITCH_POS = "RHP"
 
-# ── Summit League Programs ────────────────────────────────────────────────────
+# ── Missouri Valley Conference Programs ──────────────────────────────────────
 TEAMS = [
     # ═════════════════════════ BASEBALL ═════════════════════════
+    {
+        "id": "belmont_baseball",
+        "name": "Belmont Bruins",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://belmontbruins.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://belmontbruins.com/sports/baseball/roster?print=true",
+            "https://belmontbruins.com/sports/baseball/roster/{year}?print=true",
+            "https://belmontbruins.com/sports/baseball/roster/print",
+            "https://belmontbruins.com/sports/baseball/roster"
+        ],
+        "out_file": "belmont_baseball.json"
+    },
+    {
+        "id": "bradley_baseball",
+        "name": "Bradley Braves",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://bradleybraves.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://bradleybraves.com/sports/baseball/roster?print=true",
+            "https://bradleybraves.com/sports/baseball/roster/{year}?print=true",
+            "https://bradleybraves.com/sports/baseball/roster/print",
+            "https://bradleybraves.com/sports/baseball/roster"
+        ],
+        "out_file": "bradley_baseball.json"
+    },
+    {
+        "id": "evansville_baseball",
+        "name": "Evansville Purple Aces",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://gopurpleaces.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://gopurpleaces.com/sports/baseball/roster?print=true",
+            "https://gopurpleaces.com/sports/baseball/roster/{year}?print=true",
+            "https://gopurpleaces.com/sports/baseball/roster/print",
+            "https://gopurpleaces.com/sports/baseball/roster"
+        ],
+        "out_file": "evansville_baseball.json"
+    },
+    {
+        "id": "uic_baseball",
+        "name": "UIC Flames",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://uicflames.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://uicflames.com/sports/baseball/roster?print=true",
+            "https://uicflames.com/sports/baseball/roster/{year}?print=true",
+            "https://uicflames.com/sports/baseball/roster/print",
+            "https://uicflames.com/sports/baseball/roster"
+        ],
+        "out_file": "uic_baseball.json"
+    },
+    {
+        "id": "illinois_state_baseball",
+        "name": "Illinois State Redbirds",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://goredbirds.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://goredbirds.com/sports/baseball/roster?print=true",
+            "https://goredbirds.com/sports/baseball/roster/{year}?print=true",
+            "https://goredbirds.com/sports/baseball/roster/print",
+            "https://goredbirds.com/sports/baseball/roster"
+        ],
+        "out_file": "illinois_state_baseball.json"
+    },
+    {
+        "id": "indiana_state_baseball",
+        "name": "Indiana State Sycamores",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://gosycamores.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://gosycamores.com/sports/baseball/roster?print=true",
+            "https://gosycamores.com/sports/baseball/roster/{year}?print=true",
+            "https://gosycamores.com/sports/baseball/roster/print",
+            "https://gosycamores.com/sports/baseball/roster"
+        ],
+        "out_file": "indiana_state_baseball.json"
+    },
+    {
+        "id": "murray_state_baseball",
+        "name": "Murray State Racers",
+        "sport": "baseball",
+        "type": "sidearm",
+        "stats_url": "https://goracers.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://goracers.com/sports/baseball/roster/print",
+            "https://goracers.com/sports/baseball/roster/print/{year}",
+            "https://goracers.com/sports/baseball/roster/{year}?print=true",
+            "https://goracers.com/sports/baseball/roster"
+        ],
+        "out_file": "murray_state_baseball.json"
+    },
+    {
+        "id": "southern_illinois_baseball",
+        "name": "Southern Illinois Salukis",
+        "sport": "baseball",
+        "type": "sidearm",
+        "stats_url": "https://siusalukis.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://siusalukis.com/sports/baseball/roster/print",
+            "https://siusalukis.com/sports/baseball/roster/print/{year}",
+            "https://siusalukis.com/sports/baseball/roster/{year}?print=true",
+            "https://siusalukis.com/sports/baseball/roster"
+        ],
+        "out_file": "southern_illinois_baseball.json"
+    },
+    {
+        "id": "valparaiso_baseball",
+        "name": "Valparaiso Beacons",
+        "sport": "baseball",
+        "type": "old",
+        "stats_url": "https://valpoathletics.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://valpoathletics.com/sports/baseball/roster?print=true",
+            "https://valpoathletics.com/sports/baseball/roster/{year}?print=true",
+            "https://valpoathletics.com/sports/baseball/roster/print",
+            "https://valpoathletics.com/sports/baseball/roster"
+        ],
+        "out_file": "valparaiso_baseball.json"
+    },
+    {
+        "id": "omaha_baseball",
+        "name": "Omaha Mavericks",
+        "sport": "baseball",
+        "type": "sidearm",
+        "stats_url": "https://omavs.com/sports/baseball/stats/{year}",
+        "roster_candidates": [
+            "https://omavs.com/sports/baseball/roster/print",
+            "https://omavs.com/sports/baseball/roster/print/{year}",
+            "https://omavs.com/sports/baseball/roster/{year}?print=true",
+            "https://omavs.com/sports/baseball/roster"
+        ],
+        "out_file": "omaha_baseball.json"
+    },
     {
         "id": "st_thomas_baseball",
         "name": "St. Thomas Tommies",
@@ -84,79 +224,176 @@ TEAMS = [
         ],
         "out_file": "st_thomas_baseball.json"
     },
-    {
-        "id": "south_dakota_state_baseball",
-        "name": "South Dakota State Jackrabbits",
-        "sport": "baseball",
-        "type": "sidearm",
-        "stats_url": "https://gojacks.com/sports/baseball/stats/{year}",
-        "roster_candidates": [
-            "https://gojacks.com/sports/baseball/roster/print",
-            "https://gojacks.com/sports/baseball/roster/print/{year}",
-            "https://gojacks.com/sports/baseball/roster/{year}?print=true",
-            "https://gojacks.com/sports/baseball/roster"
-        ],
-        "out_file": "south_dakota_state_baseball.json"
-    },
-    {
-        "id": "northern_colorado_baseball",
-        "name": "Northern Colorado Bears",
-        "sport": "baseball",
-        "type": "sidearm",
-        "stats_url": "https://uncbears.com/sports/baseball/stats/{year}",
-        "roster_candidates": [
-            "https://uncbears.com/sports/baseball/roster/print",
-            "https://uncbears.com/sports/baseball/roster/print/{year}",
-            "https://uncbears.com/sports/baseball/roster/{year}?print=true",
-            "https://uncbears.com/sports/baseball/roster"
-        ],
-        "out_file": "northern_colorado_baseball.json"
-    },
-    {
-        "id": "omaha_baseball",
-        "name": "Omaha Mavericks",
-        "sport": "baseball",
-        "type": "sidearm",
-        "stats_url": "https://omahamavs.com/sports/baseball/stats/{year}",
-        "roster_candidates": [
-            "https://omahamavs.com/sports/baseball/roster/print",
-            "https://omahamavs.com/sports/baseball/roster/print/{year}",
-            "https://omahamavs.com/sports/baseball/roster/{year}?print=true",
-            "https://omahamavs.com/sports/baseball/roster"
-        ],
-        "out_file": "omaha_baseball.json"
-    },
-    {
-        "id": "oral_roberts_baseball",
-        "name": "Oral Roberts Golden Eagles",
-        "sport": "baseball",
-        "type": "sidearm",
-        "stats_url": "https://oruathletics.com/sports/baseball/stats/{year}",
-        "roster_candidates": [
-            "https://oruathletics.com/sports/baseball/roster?print=true",
-            "https://oruathletics.com/sports/baseball/roster/{year}?print=true",
-            "https://oruathletics.com/sports/baseball/roster/print/{year}",
-            "https://oruathletics.com/sports/baseball/roster"
-        ],
-        "out_file": "oral_roberts_baseball.json"
-    },
-    {
-        "id": "north_dakota_state_baseball",
-        "name": "North Dakota State Bison",
-        "sport": "baseball",
-        "type": "statbroadcast",
-        "stats_url": "https://stats.gobison.com/custompages/bsb/{year}/teamcume.htm",
-        "fallback_stats_url": "https://gobison.com/sports/baseball/stats/{year}",
-        "roster_candidates": [
-            "https://gobison.com/sports/baseball/roster/print",
-            "https://gobison.com/sports/baseball/roster/print/{year}",
-            "https://gobison.com/sports/baseball/roster/{year}?print=true",
-            "https://gobison.com/sports/baseball/roster"
-        ],
-        "out_file": "north_dakota_state_baseball.json"
-    },
 
-    # ═════════════════════════ SOFTBALL — NEW STYLE ═════════════════════════
+    # ═════════════════════════ SOFTBALL ═════════════════════════
+    {
+        "id": "belmont_softball",
+        "name": "Belmont Bruins",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://belmontbruins.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://belmontbruins.com/sports/softball/roster?print=true",
+            "https://belmontbruins.com/sports/softball/roster/{year}?print=true",
+            "https://belmontbruins.com/sports/softball/roster/print",
+            "https://belmontbruins.com/sports/softball/roster"
+        ],
+        "out_file": "belmont_softball.json"
+    },
+    {
+        "id": "bradley_softball",
+        "name": "Bradley Braves",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://bradleybraves.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://bradleybraves.com/sports/softball/roster?print=true",
+            "https://bradleybraves.com/sports/softball/roster/{year}?print=true",
+            "https://bradleybraves.com/sports/softball/roster/print",
+            "https://bradleybraves.com/sports/softball/roster"
+        ],
+        "out_file": "bradley_softball.json"
+    },
+    {
+        "id": "drake_softball",
+        "name": "Drake Bulldogs",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://godrakebulldogs.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://godrakebulldogs.com/sports/softball/roster?print=true",
+            "https://godrakebulldogs.com/sports/softball/roster/{year}?print=true",
+            "https://godrakebulldogs.com/sports/softball/roster/print",
+            "https://godrakebulldogs.com/sports/softball/roster"
+        ],
+        "out_file": "drake_softball.json"
+    },
+    {
+        "id": "evansville_softball",
+        "name": "Evansville Purple Aces",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://gopurpleaces.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://gopurpleaces.com/sports/softball/roster?print=true",
+            "https://gopurpleaces.com/sports/softball/roster/{year}?print=true",
+            "https://gopurpleaces.com/sports/softball/roster/print",
+            "https://gopurpleaces.com/sports/softball/roster"
+        ],
+        "out_file": "evansville_softball.json"
+    },
+    {
+        "id": "uic_softball",
+        "name": "UIC Flames",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://uicflames.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://uicflames.com/sports/softball/roster?print=true",
+            "https://uicflames.com/sports/softball/roster/{year}?print=true",
+            "https://uicflames.com/sports/softball/roster/print",
+            "https://uicflames.com/sports/softball/roster"
+        ],
+        "out_file": "uic_softball.json"
+    },
+    {
+        "id": "illinois_state_softball",
+        "name": "Illinois State Redbirds",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://goredbirds.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://goredbirds.com/sports/softball/roster?print=true",
+            "https://goredbirds.com/sports/softball/roster/{year}?print=true",
+            "https://goredbirds.com/sports/softball/roster/print",
+            "https://goredbirds.com/sports/softball/roster"
+        ],
+        "out_file": "illinois_state_softball.json"
+    },
+    {
+        "id": "indiana_state_softball",
+        "name": "Indiana State Sycamores",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://gosycamores.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://gosycamores.com/sports/softball/roster?print=true",
+            "https://gosycamores.com/sports/softball/roster/{year}?print=true",
+            "https://gosycamores.com/sports/softball/roster/print",
+            "https://gosycamores.com/sports/softball/roster"
+        ],
+        "out_file": "indiana_state_softball.json"
+    },
+    {
+        "id": "murray_state_softball",
+        "name": "Murray State Racers",
+        "sport": "softball",
+        "type": "sidearm",
+        "stats_url": "https://goracers.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://goracers.com/sports/softball/roster/print",
+            "https://goracers.com/sports/softball/roster/print/{year}",
+            "https://goracers.com/sports/softball/roster/{year}?print=true",
+            "https://goracers.com/sports/softball/roster"
+        ],
+        "out_file": "murray_state_softball.json"
+    },
+    {
+        "id": "northern_iowa_softball",
+        "name": "Northern Iowa Panthers",
+        "sport": "softball",
+        "type": "sidearm",
+        "stats_url": "https://unipanthers.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://unipanthers.com/sports/softball/roster/print",
+            "https://unipanthers.com/sports/softball/roster/print/{year}",
+            "https://unipanthers.com/sports/softball/roster/{year}?print=true",
+            "https://unipanthers.com/sports/softball/roster"
+        ],
+        "out_file": "northern_iowa_softball.json"
+    },
+    {
+        "id": "southern_illinois_softball",
+        "name": "Southern Illinois Salukis",
+        "sport": "softball",
+        "type": "sidearm",
+        "stats_url": "https://siusalukis.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://siusalukis.com/sports/softball/roster/print",
+            "https://siusalukis.com/sports/softball/roster/print/{year}",
+            "https://siusalukis.com/sports/softball/roster/{year}?print=true",
+            "https://siusalukis.com/sports/softball/roster"
+        ],
+        "out_file": "southern_illinois_softball.json"
+    },
+    {
+        "id": "valparaiso_softball",
+        "name": "Valparaiso Beacons",
+        "sport": "softball",
+        "type": "old",
+        "stats_url": "https://valpoathletics.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://valpoathletics.com/sports/softball/roster?print=true",
+            "https://valpoathletics.com/sports/softball/roster/{year}?print=true",
+            "https://valpoathletics.com/sports/softball/roster/print",
+            "https://valpoathletics.com/sports/softball/roster"
+        ],
+        "out_file": "valparaiso_softball.json"
+    },
+    {
+        "id": "omaha_softball",
+        "name": "Omaha Mavericks",
+        "sport": "softball",
+        "type": "sidearm",
+        "stats_url": "https://omavs.com/sports/softball/stats/{year}",
+        "roster_candidates": [
+            "https://omavs.com/sports/softball/roster/print",
+            "https://omavs.com/sports/softball/roster/print/{year}",
+            "https://omavs.com/sports/softball/roster/{year}?print=true",
+            "https://omavs.com/sports/softball/roster"
+        ],
+        "out_file": "omaha_softball.json"
+    },
     {
         "id": "st_thomas_softball",
         "name": "St. Thomas Tommies",
@@ -170,93 +407,6 @@ TEAMS = [
             "https://tommiesports.com/sports/softball/roster"
         ],
         "out_file": "st_thomas_softball.json"
-    },
-    {
-        "id": "kansas_city_softball",
-        "name": "Kansas City Roos",
-        "sport": "softball",
-        "type": "sidearm",
-        "stats_url": "https://kcroos.com/sports/softball/stats/{year}",
-        "roster_candidates": [
-            "https://kcroos.com/sports/softball/roster/print",
-            "https://kcroos.com/sports/softball/roster/print/{year}",
-            "https://kcroos.com/sports/softball/roster/{year}?print=true",
-            "https://kcroos.com/sports/softball/roster"
-        ],
-        "out_file": "kansas_city_softball.json"
-    },
-    {
-        "id": "omaha_softball",
-        "name": "Omaha Mavericks",
-        "sport": "softball",
-        "type": "sidearm",
-        "stats_url": "https://omahamavs.com/sports/softball/stats/{year}",
-        "roster_candidates": [
-            "https://omahamavs.com/sports/softball/roster/print",
-            "https://omahamavs.com/sports/softball/roster/print/{year}",
-            "https://omahamavs.com/sports/softball/roster/{year}?print=true",
-            "https://omahamavs.com/sports/softball/roster"
-        ],
-        "out_file": "omaha_softball.json"
-    },
-    {
-        "id": "south_dakota_state_softball",
-        "name": "South Dakota State Jackrabbits",
-        "sport": "softball",
-        "type": "sidearm",
-        "stats_url": "https://gojacks.com/sports/softball/stats/{year}",
-        "roster_candidates": [
-            "https://gojacks.com/sports/softball/roster/print",
-            "https://gojacks.com/sports/softball/roster/print/{year}",
-            "https://gojacks.com/sports/softball/roster/{year}?print=true",
-            "https://gojacks.com/sports/softball/roster"
-        ],
-        "out_file": "south_dakota_state_softball.json"
-    },
-
-    # ═════════════════════════ SOFTBALL — OLD STYLE ═════════════════════════
-    {
-        "id": "north_dakota_softball",
-        "name": "North Dakota Fighting Hawks",
-        "sport": "softball",
-        "type": "old",
-        "stats_url": "https://fightinghawks.com/sports/softball/stats/{year}",
-        "roster_candidates": [
-            "https://fightinghawks.com/sports/softball/roster?print=true",
-            "https://fightinghawks.com/sports/softball/roster/{year}?print=true",
-            "https://fightinghawks.com/sports/softball/roster"
-        ],
-        "out_file": "north_dakota_softball.json"
-    },
-    {
-        "id": "south_dakota_softball",
-        "name": "South Dakota Coyotes",
-        "sport": "softball",
-        "type": "old",
-        "stats_url": "https://goyotes.com/sports/softball/stats/{year}",
-        "roster_candidates": [
-            "https://goyotes.com/sports/softball/roster?print=true",
-            "https://goyotes.com/sports/softball/roster/{year}?print=true",
-            "https://goyotes.com/sports/softball/roster"
-        ],
-        "out_file": "south_dakota_softball.json"
-    },
-
-    # ═════════════════════════ SOFTBALL — NDSU STYLE ═════════════════════════
-    {
-        "id": "north_dakota_state_softball",
-        "name": "North Dakota State Bison",
-        "sport": "softball",
-        "type": "statbroadcast",
-        "stats_url": "https://stats.gobison.com/custompages/sb/{year}/teamcume.htm",
-        "fallback_stats_url": "https://gobison.com/sports/softball/stats/{year}",
-        "roster_candidates": [
-            "https://gobison.com/sports/softball/roster/print",
-            "https://gobison.com/sports/softball/roster/print/{year}",
-            "https://gobison.com/sports/softball/roster/{year}?print=true",
-            "https://gobison.com/sports/softball/roster"
-        ],
-        "out_file": "north_dakota_state_softball.json"
     }
 ]
 
@@ -264,17 +414,28 @@ TEAMS = [
 TEAM_COLORS: Dict[str, Tuple[str, str]] = {
     "st_thomas_baseball": ("510C76", "FFFFFF"),          # Purple / White
     "st_thomas_softball": ("510C76", "FFFFFF"),          # Purple / White
-    "south_dakota_state_baseball": ("0033A0", "FFFFFF"), # SDSU Blue / White
-    "south_dakota_state_softball": ("0033A0", "FFFFFF"), # SDSU Blue / White
-    "northern_colorado_baseball": ("002244", "EAAA00"),  # Navy / Gold
+    "belmont_baseball": ("00246B", "FFFFFF"),            # Navy / White
+    "belmont_softball": ("00246B", "FFFFFF"),            # Navy / White
+    "bradley_baseball": ("A6192E", "FFFFFF"),            # Red / White
+    "bradley_softball": ("A6192E", "FFFFFF"),            # Red / White
+    "drake_softball": ("0039A6", "FFFFFF"),              # Blue / White
+    "evansville_baseball": ("46166B", "FFFFFF"),         # Purple / White
+    "evansville_softball": ("46166B", "FFFFFF"),         # Purple / White
+    "uic_baseball": ("001E62", "D50032"),                # Navy / Red
+    "uic_softball": ("001E62", "D50032"),                # Navy / Red
+    "illinois_state_baseball": ("CE1126", "FFFFFF"),      # Red / White
+    "illinois_state_softball": ("CE1126", "FFFFFF"),      # Red / White
+    "indiana_state_baseball": ("00386B", "FFFFFF"),       # Royal Blue / White
+    "indiana_state_softball": ("00386B", "FFFFFF"),       # Royal Blue / White
+    "murray_state_baseball": ("002147", "EEAC12"),        # Navy / Gold
+    "murray_state_softball": ("002147", "EEAC12"),        # Navy / Gold
+    "northern_iowa_softball": ("4B116F", "FFD100"),       # Purple / Gold
+    "southern_illinois_baseball": ("72223C", "FFFFFF"),   # Maroon / White
+    "southern_illinois_softball": ("72223C", "FFFFFF"),   # Maroon / White
+    "valparaiso_baseball": ("613318", "FFCC00"),          # Brown / Gold
+    "valparaiso_softball": ("613318", "FFCC00"),          # Brown / Gold
     "omaha_baseball": ("000000", "D71920"),              # Black / Red
     "omaha_softball": ("000000", "D71920"),              # Black / Red
-    "oral_roberts_baseball": ("002D62", "C5B358"),       # Navy / Gold
-    "north_dakota_state_baseball": ("005643", "FFC72C"), # Green / Gold
-    "north_dakota_state_softball": ("005643", "FFC72C"), # Green / Gold
-    "kansas_city_softball": ("004B87", "FFC72C"),        # Blue / Gold
-    "north_dakota_softball": ("009A44", "FFFFFF"),       # Kelly Green / White
-    "south_dakota_softball": ("C8102E", "FFFFFF"),       # Red / White
 }
 
 DEFAULT_NON_CONF_COLORS = ("D9D9D9", "000000")  # Light Grey / Black Text
@@ -1750,7 +1911,7 @@ async def run(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Summit League Baseball & Softball Stats Scraper")
+    parser = argparse.ArgumentParser(description="Missouri Valley Conference Baseball & Softball Stats Scraper")
     parser.add_argument("--year", default=None, help="Season year (default: current year, automatically falls back to previous year if empty)")
     parser.add_argument("--sport", default="all", choices=["all", "baseball", "softball"], help="Which sport(s) to scrape")
     parser.add_argument("--docs-dir", default=DEFAULT_DOCS_DIR, help="Output destination folder")
