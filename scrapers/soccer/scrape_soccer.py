@@ -2,8 +2,8 @@
 """
 scrapers/soccer/scrape_soccer.py
 Missouri Valley Conference collegiate soccer player & team stats scraper:
-  - MVC Men's Soccer   (8 programs + non-conference slot)
-  - MVC Women's Soccer (11 programs + non-conference slot)
+  - MVC Men's Soccer   (9 programs + non-conference slot)
+  - MVC Women's Soccer (12 programs + non-conference slot)
 
 Built from the hockey scraper. All sites are Sidearm; the scraper auto-detects the layout
 (jQuery UI tabs vs. Nuxt/Vue dropdown) at runtime, so no per-team "style" is needed.
@@ -98,6 +98,9 @@ TEAMS_CONFIG: List[Dict[str, Any]] = [
     _t("Bradley", "bradley_msoc", "men",
        "https://bradleybraves.com/sports/mens-soccer/stats",
        "https://bradleybraves.com/sports/mens-soccer/roster?print=true"),
+    _t("Omaha", "omaha_msoc", "men",
+       "https://omavs.com/sports/mens-soccer/stats/2026",
+       "https://omavs.com/sports/mens-soccer/roster/print"),
 
     # ═════════════════════════ MVC WOMEN'S SOCCER ═════════════════════════
     _t("St. Thomas", "st_thomas_wsoc", "women",
@@ -133,6 +136,9 @@ TEAMS_CONFIG: List[Dict[str, Any]] = [
     _t("UNI", "uni_wsoc", "women",
        "https://unipanthers.com/sports/womens-soccer/stats/2026",
        "https://unipanthers.com/sports/womens-soccer/roster/print"),
+    _t("Omaha", "omaha_wsoc", "women",
+       "https://omavs.com/sports/womens-soccer/stats/2026",
+       "https://omavs.com/sports/womens-soccer/roster/print"),
 ]
 
 TEAM_STAT_KEYS = [
@@ -732,7 +738,6 @@ def parse_players(soup: BeautifulSoup, kind: str) -> List[Dict[str, Any]]:
 
 
 # ── Team Stats Parser (label based) ──────────────────────────────────────────
-# Order matters: most specific labels first. Rows are [label, team, opponents].
 TEAM_LABEL_RULES = [
     ("goals per game", "goals_per_game"),
     ("shots on goal percentage", "sog_pct"),
@@ -778,7 +783,7 @@ def parse_team_stats_raw(soup: BeautifulSoup) -> Dict[str, str]:
         label = _norm(cells[0])
         val = cells[1].strip()
         if not label or val == "" or _f(val) is None:
-            continue  # section heading rows ("Shots", "Penalties") carry no value
+            continue
         for prefix, key in TEAM_LABEL_RULES:
             if label == prefix or label.startswith(prefix + " "):
                 if key not in found:
@@ -923,10 +928,6 @@ SELECT_BOXES = 'button[data-test-id="s-select__box"], button.s-select-box'
 
 
 async def open_view(page: Page, pattern: str, label: str, attempts: int = VIEW_SWITCH_ATTEMPTS) -> bool:
-    """
-    Click a tab (jQuery UI / Nuxt) or pick a dropdown option whose text matches `pattern`.
-    Retries because clicking before the page has hydrated silently does nothing.
-    """
     rx = re.compile(pattern, re.I)
     for attempt in range(1, attempts + 1):
         try:
@@ -951,7 +952,7 @@ async def open_view(page: Page, pattern: str, label: str, attempts: int = VIEW_S
                 except Exception:
                     continue
                 if rx.search(current):
-                    return True  # already showing it
+                    return True
                 await box.scroll_into_view_if_needed()
                 await box.click()
                 option = page.locator('[role="option"]').filter(has_text=rx).first
@@ -1019,13 +1020,11 @@ async def scrape_single_team(context: BrowserContext, team_cfg: Dict[str, Any],
             style = "Old Style (jQuery UI tabs)" if await page.locator('li[role="tab"]').count() > 0 \
                 else "New Style (Sidearm Nuxt/Vue)"
 
-            # Old style keeps every tab's table in the DOM; parse what is already there first.
             soup = await _soup(page)
             skaters = parse_players(soup, "skaters")
             goalies = parse_players(soup, "goalies")
             raw_team = parse_team_stats_raw(soup)
 
-            # Individual > Overall wrappers (old style) - harmless when absent
             if not skaters or not goalies:
                 await open_view(page, r"^\s*individual\s*$", label, attempts=1)
                 await open_view(page, r"^\s*overall\s*$", label, attempts=1)
@@ -1059,7 +1058,6 @@ async def scrape_single_team(context: BrowserContext, team_cfg: Dict[str, Any],
                 await page.close()
 
         roster_lookup = await roster_task
-        # Goalkeepers first: they also appear (usually zero-filled) in the Offensive table.
         merged = merge_with_roster(goalies + skaters, roster_lookup)
         team_stats = compute_team_stats(raw_team, merged)
 
