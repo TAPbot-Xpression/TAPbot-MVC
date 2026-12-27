@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scrapers/volleyball/scrape_volleyball.py
-Summit League Women's Volleyball player and team season stats scraper.
+Missouri Valley Conference Women's Volleyball player and team season stats scraper.
 
 Site styles ("style" in TEAMS_CONFIG):
   - "new"  Sidearm Nuxt/Vue: Player Stats (Offensive / Defensive dropdown) + Team Stats (Totals / Per Set dropdown)
@@ -57,35 +57,55 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # ── Teams Registry ───────────────────────────────────────────────────────────
 def _team(name: str, slug: str, style: str, stats_url: str, roster_url: str) -> Dict[str, Any]:
     return {
-        "name": name, "slug": slug, "gender": "women", "conference": "Summit League",
-        "style": style, "stats_url": stats_url, "roster_url": roster_url,
+        "name": name,
+        "slug": slug,
+        "gender": "women",
+        "conference": "Missouri Valley Conference",
+        "style": style,
+        "stats_url": stats_url,
+        "roster_url": roster_url,
     }
 
 TEAMS_CONFIG: List[Dict[str, Any]] = [
-    _team("St. Thomas", "st_thomas_wvball", "new",
-          "https://tommiesports.com/sports/wvball/stats/2026",
-          "https://tommiesports.com/sports/wvball/roster/print"),
-    _team("South Dakota State", "south_dakota_state_wvball", "new",
-          "https://gojacks.com/sports/womens-volleyball/stats/2026",
-          "https://gojacks.com/sports/womens-volleyball/roster/print"),
+    _team("Belmont", "belmont_wvball", "old",
+          "https://belmontbruins.com/sports/womens-volleyball/stats",
+          "https://belmontbruins.com/sports/womens-volleyball/roster/print"),
+    _team("Bradley", "bradley_wvball", "old",
+          "https://bradleybraves.com/sports/womens-volleyball/stats",
+          "https://bradleybraves.com/sports/womens-volleyball/roster/print"),
+    _team("Drake", "drake_wvball", "old",
+          "https://godrakebulldogs.com/sports/womens-volleyball/stats",
+          "https://godrakebulldogs.com/sports/womens-volleyball/roster/print"),
+    _team("Evansville", "evansville_wvball", "old",
+          "https://gopurpleaces.com/sports/womens-volleyball/stats",
+          "https://gopurpleaces.com/sports/womens-volleyball/roster/print"),
+    _team("UIC", "uic_wvball", "old",
+          "https://uicflames.com/sports/womens-volleyball/stats",
+          "https://uicflames.com/sports/womens-volleyball/roster/print"),
+    _team("Illinois State", "illinois_state_wvball", "old",
+          "https://goredbirds.com/sports/womens-volleyball/stats",
+          "https://goredbirds.com/sports/womens-volleyball/roster/print"),
+    _team("Indiana State", "indiana_state_wvball", "old",
+          "https://gosycamores.com/sports/womens-volleyball/stats",
+          "https://gosycamores.com/sports/womens-volleyball/roster/print"),
+    _team("Murray State", "murray_state_wvball", "new",
+          "https://goracers.com/sports/womens-volleyball/stats",
+          "https://goracers.com/sports/womens-volleyball/roster/print"),
+    _team("Northern Iowa", "northern_iowa_wvball", "new",
+          "https://unipanthers.com/sports/womens-volleyball/stats",
+          "https://unipanthers.com/sports/womens-volleyball/roster/print"),
+    _team("Southern Illinois", "southern_illinois_wvball", "new",
+          "https://siusalukis.com/sports/womens-volleyball/stats",
+          "https://siusalukis.com/sports/womens-volleyball/roster/print"),
+    _team("Valparaiso", "valparaiso_wvball", "old",
+          "https://valpoathletics.com/sports/womens-volleyball/stats",
+          "https://valpoathletics.com/sports/womens-volleyball/roster/print"),
     _team("Omaha", "omaha_wvball", "new",
-          "https://omahamavs.com/sports/womens-volleyball/stats/2026",
-          "https://omahamavs.com/sports/womens-volleyball/roster/print"),
-    _team("North Dakota State", "north_dakota_state_wvball", "new",
-          "https://gobison.com/sports/womens-volleyball/stats/2026",
-          "https://gobison.com/sports/womens-volleyball/roster/print"),
-    _team("Kansas City", "kansas_city_wvball", "new",
-          "https://kcroos.com/sports/womens-volleyball/stats/2026",
-          "https://kcroos.com/sports/womens-volleyball/roster/print"),
-    _team("South Dakota", "south_dakota_wvball", "old",
-          "https://goyotes.com/sports/womens-volleyball/stats/2026",
-          "https://goyotes.com/sports/womens-volleyball/roster?print=true"),
-    _team("Oral Roberts", "oral_roberts_wvball", "old",
-          "https://oruathletics.com/sports/wvball/stats",
-          "https://oruathletics.com/sports/wvball/roster?print=true"),
-    _team("North Dakota", "north_dakota_wvball", "old",
-          "https://fightinghawks.com/sports/womens-volleyball/stats",
-          "https://fightinghawks.com/sports/womens-volleyball/roster?print=true"),
+          "https://omavs.com/sports/womens-volleyball/stats",
+          "https://omavs.com/sports/womens-volleyball/roster/print"),
+    _team("St. Thomas", "st_thomas_wvball", "new",
+          "https://tommiesports.com/sports/womens-volleyball/stats",
+          "https://tommiesports.com/sports/womens-volleyball/roster/print"),
 ]
 
 TEAM_STAT_KEYS = ["hit_pct", "k_per_s", "a_per_s", "sa_per_s", "dig_per_s", "blk_per_s"]
@@ -99,10 +119,12 @@ DISCARD_TERMS = {
     "season", "overall", "conference", "view bio", "image", "unassigned",
     "player", "player uniform", "player name", "-",
     # Match-by-match opponent names filter
-    "kansas city", "north dakota", "north dakota st.", "omaha", "oral roberts",
-    "south dakota", "south dakota st.", "st. thomas (mn)", "denver",
-    "air force", "colorado st.", "drake", "uni", "utah valley", "wyoming",
-    "iowa st.", "creighton", "minnesota", "wisconsin", "nebraska"
+    "belmont", "bradley", "drake", "evansville", "uic", "illinois st.", "illinois state",
+    "indiana st.", "indiana state", "murray st.", "murray state", "northern iowa", "uni",
+    "southern illinois", "siu", "valparaiso", "valpo", "omaha", "st. thomas", "st. thomas (mn)",
+    "kansas city", "north dakota", "north dakota st.", "oral roberts", "south dakota", "south dakota st.",
+    "denver", "air force", "colorado st.", "utah valley", "wyoming", "iowa st.", "creighton",
+    "minnesota", "wisconsin", "nebraska"
 }
 
 _POS_MAP = {
@@ -720,7 +742,7 @@ def build_and_write(team_cfg: Dict[str, Any], site_style: str, player_map: Dict[
         "slug": slug,
         "gender": team_cfg.get("gender", "women"),
         "sport": "volleyball",
-        "conference": team_cfg.get("conference", "Summit League"),
+        "conference": team_cfg.get("conference", "Missouri Valley Conference"),
         "last_scan": now,
         "last_updated": now,
         "generated_at": now,
@@ -910,8 +932,8 @@ async def run_scraper(only: Optional[List[str]], debug: bool) -> None:
     logger.info(f"Finished in {time.time() - start:.1f}s")
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Summit League Volleyball Stats Scraper")
-    ap.add_argument("--only", help='Comma-separated team names/slugs, e.g. "Oral Roberts,north_dakota"')
+    ap = argparse.ArgumentParser(description="Missouri Valley Conference Volleyball Stats Scraper")
+    ap.add_argument("--only", help='Comma-separated team names/slugs, e.g. "Belmont,bradley_wvball"')
     ap.add_argument("--debug", action="store_true", help="Save HTML + screenshot to debug/ when a scrape is empty")
     args = ap.parse_args()
     asyncio.run(run_scraper(only=args.only.split(",") if args.only else None, debug=args.debug))
