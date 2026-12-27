@@ -3,12 +3,12 @@
   "team": "Omaha Mavericks",
   "sport": "baseball",
   "season": "2026",
-  "source": "https://omahamavs.com/sports/baseball/stats/2026",
-  "source_roster": "https://omahamavs.com/sports/baseball/roster/print",
+  "source": "https://omavs.com/sports/baseball/stats/2026",
+  "source_roster": "https://omavs.com/sports/baseball/roster/print",
   "status": "ok",
-  "last_scan": "2026-12-27T20:29:25.406184+00:00",
-  "last_updated": "2026-12-27T20:29:25.406184+00:00",
-  "generated_at": "2026-12-27T20:29:25.406184+00:00",
+  "last_scan": "2026-12-27T20:37:24.373587+00:00",
+  "last_updated": "2026-12-27T20:37:24.373587+00:00",
+  "generated_at": "2026-12-27T20:37:24.373587+00:00",
   "players": [
     {
       "jersey_number": 1,
