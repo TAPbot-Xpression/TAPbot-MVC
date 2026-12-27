@@ -1,0 +1,132 @@
+name: Scrape Basketball
+
+# Place this file at: .github/workflows/basketball.yml
+# Scrapes Summit League men's and women's basketball and commits JSON to docs/basketball/
+# Runs every morning at 3:30 AM Central Time (automatically adjusts for CST/CDT).
+#
+# GitHub evaluates the cron schedule directly in Central Time using native IANA timezone
+# support, eliminating the need for dual UTC crons and the gate job.
+#
+# Other sport workflows run around the same time (diamond sports 3:45 AM, hockey 4:30 AM).
+# Each has its own concurrency group, and the push step rebases and retries,
+# so overlapping runs do not collide.
+
+on:
+  workflow_dispatch:
+    inputs:
+      gender:
+        description: "Which division to scrape"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - men
+          - women
+      only_teams:
+        description: "Teams to scrape (e.g. 'St. Thomas,Omaha'). Blank = all. Skips the Non-Conf slots."
+        required: false
+        default: ""
+        type: string
+  push:
+    branches: [main]
+    paths:                          # only basketball changes trigger this workflow
+      - "scrapers/basketball/**"
+      - ".github/workflows/basketball.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: basketball-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scrapers/basketball/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scrapers/basketball/requirements.txt
+
+      # Cache the Chromium download, keyed on the installed Playwright version.
+      # Same key as the hockey workflow so the workflows can share one cache.
+      - name: Get Playwright version
+        id: pw
+        run: echo "version=$(python -m pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Playwright browser (cache miss)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: playwright install --with-deps chromium
+
+      # The browser is cached, but the Ubuntu system libraries are not.
+      - name: Install Playwright system dependencies (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: playwright install-deps chromium
+
+      - name: Run basketball scraper
+        env:
+          GENDER: ${{ inputs.gender }}
+          ONLY: ${{ inputs.only_teams }}
+        run: |
+          ARGS=()
+          if [ -n "$GENDER" ] && [ "$GENDER" != "all" ]; then ARGS+=(--gender "$GENDER"); fi
+          if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY"); fi
+          echo "Executing: python scrapers/basketball/scrape_basketball.py ${ARGS[*]}"
+          python scrapers/basketball/scrape_basketball.py "${ARGS[@]}"
+
+      - name: Commit JSON
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A docs/basketball
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(basketball): update stats [$(date -u '+%Y-%m-%d %H:%M UTC')]"
+
+          # Other sport workflows may push at the same time, so retry with a rebase.
+          # changed=true is only set when the push actually succeeds.
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $i failed, retrying..."
+            sleep 5
+          done
+
+          echo "Could not push after 3 attempts."
+          exit 1
+
+  deploy:
+    needs: scrape
+    if: needs.scrape.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
