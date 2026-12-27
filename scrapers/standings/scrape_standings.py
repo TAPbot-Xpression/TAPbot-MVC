@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scrapers/standings/scrape_standings.py
-Fetch standings and national polls from Summit League, PFL, NCHC, WCHA, and USCHO.
+Fetch standings and national polls from Missouri Valley Conference (MVC), PFL, NCHC, WCHA, and USCHO.
 
 Extracts:
   - Sports Standings: Team Name, Acronym, Conference W-L, Overall W-L, CPTS/PTS, GP, and OW-OL-SW
@@ -10,29 +10,6 @@ Extracts:
 
 Output (repo-relative, resolved from this script's location):
   docs/standings/data.json
-
-Timestamps (all UTC, ISO-8601):
-  last_scan     Top level: the last time this script ran and fetched at least one feed.
-                Per feed:  the last time that feed was fetched successfully.
-  last_updated  Top level: the most recent time ANY feed's data changed.
-                Per feed:  the last time that feed's rows / poll_date changed.
-  generated_at  Legacy alias of the top-level last_scan, so the current Hub keeps working.
-  updated_at    Legacy alias of the per-feed last_scan.
-
-Optimizations & safeguards applied:
-  1. Full async concurrency across feeds via asyncio.Semaphore(4) + asyncio.gather.
-  2. Static HTTP fast-path via urllib.request before launching browser rendering.
-  3. Playwright resource routing (aborts image, media, font downloads).
-  4. Selector-driven DOM waits replacing long static timeouts.
-  5. Last-good-data preservation: individual feed failures keep stale data so the site never empties.
-  6. Dual timestamps: last_scan advances whenever a scan is written; last_updated only moves
-     when the data actually changes.
-  7. Write throttle: if nothing changed and the stored last_scan is newer than
-     SCAN_WRITE_INTERVAL_HOURS, the file is left alone (no commit, no deploy).
-     Use --force-write to bypass.
-  8. Total-failure guard: if no feed could be fetched, the file is not touched and the script
-     exits 1, so a full outage is never shown as a fresh scan.
-  9. Clean, standardized logging aligning with the collegiate hockey scraper layout.
 """
 
 from __future__ import annotations
@@ -62,9 +39,6 @@ REPO_ROOT = SCRIPT_DIR.parents[1] if len(SCRIPT_DIR.parents) >= 2 else SCRIPT_DI
 DEFAULT_OUT = REPO_ROOT / "docs" / "standings" / "data.json"
 
 CONCURRENCY_LIMIT = 4
-
-# When the data is unchanged, only re-write the file (to advance last_scan) if the stored
-# last_scan is at least this many hours old. 0 = always write.
 SCAN_WRITE_INTERVAL_HOURS = 6
 
 UA = (
@@ -80,37 +54,43 @@ FETCH_HEADERS = {
 
 # ── Team Acronym Translation Map (for Standings & Polls) ──────────────────────
 TEAM_ACRONYMS = {
-    # ── Summit League ─────────────────────────────────────────────────────────
-    "North Dakota":             "UND",
-    "North Dakota State":       "NDSU",
-    "South Dakota":             "USD",
-    "South Dakota State":       "SDSU",
-    "Kansas City":              "UMKC",
+    # ── Missouri Valley Conference (MVC) ──────────────────────────────────────
+    "Belmont":                  "BEL",
+    "Bradley":                  "BRAD",
+    "Drake":                    "DRA",
+    "Evansville":               "UE",
+    "UIC":                      "UIC",
+    "Illinois-Chicago":         "UIC",
+    "Illinois State":           "ILS",
+    "Indiana State":            "INS",
+    "Missouri State":           "MOST",
+    "Murray State":             "MUR",
+    "Northern Iowa":            "UNI",
+    "UNI":                      "UNI",
+    "Southern Illinois":        "SIU",
+    "Valparaiso":               "VALPO",
     "Omaha":                    "OMA",
     "Nebraska Omaha":           "OMA",
     "St. Thomas":               "UST",
     "St. Thomas (MN)":          "UST",
     "St. Thomas (Minn.)":       "UST",
     "University of St. Thomas": "UST",
-    "Oral Roberts":             "ORU",
 
-    # ── Other Summit League / Common Opponents ────────────────────────────────
-    "UMass":                    "UM",
-    "Massachusetts":            "UM",
-    "Delaware":                 "UD",
-    "Northern Colorado":        "UNC",
+    # ── MVC Affiliate Members (Men's Soccer, etc.) ────────────────────────────
+    "Bowling Green":            "BGSU",
+    "Western Michigan":         "WMU",
+    "Northern Illinois":        "NIU",
 
     # ── Pioneer Football League (PFL) ─────────────────────────────────────────
     "Dayton":                   "DAY",
     "Butler":                   "BUT",
     "Marist":                   "MARI",
     "Presbyterian":             "PC",
-    "Valparaiso":               "VALPO",
     "San Diego":                "SAND",
-    "Drake":                    "DRA",
     "Davidson":                 "DC",
     "Morehead State":           "MOSU",
     "Stetson":                  "STET",
+    "St. Thomas (FL)":          "STU",
 
     # ── NCHC Men's Ice Hockey ─────────────────────────────────────────────────
     "Arizona State":            "ASU",
@@ -120,7 +100,6 @@ TEAM_ACRONYMS = {
     "Miami (OH)":               "MIA",
     "Minnesota Duluth":         "UMD",
     "St. Cloud State":          "SCSU",
-    "Western Michigan":         "WMU",
 
     # ── Default Fallbacks for Other Ice Hockey Programs ───────────────────────
     "Ohio State":               "OSU",
@@ -128,6 +107,10 @@ TEAM_ACRONYMS = {
     "Wisconsin":                "WIS",
     "Bemidji State":            "BSU",
     "Minnesota State":          "MSU",
+    "UMass":                    "UM",
+    "Massachusetts":            "UM",
+    "Delaware":                 "UD",
+    "Northern Colorado":        "UNC",
 }
 
 # ── WCHA-Specific Acronym Overrides (Applies ONLY to WCHA Standings) ──────────
@@ -147,17 +130,17 @@ FEEDS_CONFIG: List[Dict[str, Any]] = [
     # ── Fall Sports ───────────────────────────────────────────────────────────
     {
         "id": "wsoc",
-        "name": "Summit League Women's Soccer",
+        "name": "MVC Women's Soccer",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=wsoc",
+        "url": "https://mvc-sports.com/standings.aspx?path=wsoc",
         "point_col": "cpts",
         "skip_pods": True,
     },
     {
         "id": "msoc",
-        "name": "Summit League Men's Soccer",
+        "name": "MVC Men's Soccer",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=msoc",
+        "url": "https://mvc-sports.com/standings.aspx?path=msoc",
         "point_col": "cpts",
         "skip_pods": False,
     },
@@ -171,9 +154,9 @@ FEEDS_CONFIG: List[Dict[str, Any]] = [
     },
     {
         "id": "wvball",
-        "name": "Summit League Women's Volleyball",
+        "name": "MVC Women's Volleyball",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=wvball",
+        "url": "https://mvc-sports.com/standings.aspx?path=wvball",
         "point_col": None,
         "skip_pods": False,
     },
@@ -211,34 +194,34 @@ FEEDS_CONFIG: List[Dict[str, Any]] = [
     },
     {
         "id": "wbball",
-        "name": "Summit League Women's Basketball",
+        "name": "MVC Women's Basketball",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=wbball",
+        "url": "https://mvc-sports.com/standings.aspx?path=wbball",
         "point_col": None,
         "skip_pods": False,
     },
     {
         "id": "mbball",
-        "name": "Summit League Men's Basketball",
+        "name": "MVC Men's Basketball",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=mbball",
+        "url": "https://mvc-sports.com/standings.aspx?path=mbball",
         "point_col": None,
         "skip_pods": False,
     },
     # ── Spring Sports ─────────────────────────────────────────────────────────
     {
         "id": "softball",
-        "name": "Summit League Softball",
+        "name": "MVC Softball",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=softball",
+        "url": "https://mvc-sports.com/standings.aspx?path=softball",
         "point_col": None,
         "skip_pods": False,
     },
     {
         "id": "baseball",
-        "name": "Summit League Baseball",
+        "name": "MVC Baseball",
         "type": "standings",
-        "url": "https://thesummitleague.org/standings.aspx?path=baseball",
+        "url": "https://mvc-sports.com/standings.aspx?path=baseball",
         "point_col": None,
         "skip_pods": False,
     },
@@ -357,11 +340,11 @@ def parse_standings_table(html: str, meta: Dict[str, Any]) -> Dict[str, Any]:
 
     team_idx = exact_idx("team", "school", "member", "institution", "name") or idx("team", "school", "member", "institution", "name")
 
-    conf_combined = exact_idx("conf", "conference", "league", "wcha", "nchc")
+    conf_combined = exact_idx("conf", "conference", "league", "wcha", "nchc", "mvc")
     if conf_combined is None:
-        conf_combined = idx("conf record", "conference record", "wcha record", "nchc record", "conf. w-l-t", "conf w-l-t")
-    conf_w_idx = idx("conf w", "cw", "conference w", "wcha w") if conf_combined is None else None
-    conf_l_idx = idx("conf l", "cl", "conference l", "wcha l") if conf_combined is None else None
+        conf_combined = idx("conf record", "conference record", "wcha record", "nchc record", "mvc record", "conf. w-l-t", "conf w-l-t")
+    conf_w_idx = idx("conf w", "cw", "conference w", "wcha w", "mvc w") if conf_combined is None else None
+    conf_l_idx = idx("conf l", "cl", "conference l", "wcha l", "mvc l") if conf_combined is None else None
 
     ovr_combined = exact_idx("overall", "ovr", "total")
     if ovr_combined is None:
@@ -371,7 +354,7 @@ def parse_standings_table(html: str, meta: Dict[str, Any]) -> Dict[str, Any]:
 
     pts_idx = None
     if point_col_type == "cpts":
-        pts_idx = exact_idx("cpts", "conf pts", "pts", "points") or idx("cpts", "conf pts")
+        pts_idx = exact_idx("cpts", "cpts.", "cpt.", "conf pts", "pts", "points") or idx("cpts", "conf pts")
     elif point_col_type == "pts":
         pts_idx = exact_idx("pts", "points", "total pts", "tp", "wcha pts", "nchc pts") or idx("pts", "point")
 
@@ -649,7 +632,7 @@ async def process_feed(
     url = feed["url"]
     feed_name = feed["name"]
 
-    # 1. Try static HTTP fast path (avoids browser page allocation if HTML is pre-rendered)
+    # 1. Try static HTTP fast path
     if feed_type != "poll":
         static_html = await asyncio.to_thread(fetch_static_html, url)
         if static_html:
@@ -660,7 +643,7 @@ async def process_feed(
             except Exception:
                 pass
 
-    # 2. Dynamic Playwright rendering path (with concurrency semaphore)
+    # 2. Dynamic Playwright rendering path
     async with semaphore:
         logger.info(f"Processing {feed_name} (browser)...")
         try:
@@ -732,12 +715,10 @@ def _feed_content(feed: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _prev_last_scan(old_feed: Dict[str, Any]) -> Optional[str]:
-    # Files written before the dual-timestamp change only have updated_at (= last successful scan).
     return old_feed.get("last_scan") or old_feed.get("updated_at")
 
 
 def _prev_last_updated(old_feed: Dict[str, Any]) -> Optional[str]:
-    # Same migration fallback. First run after the change may slightly overstate last_updated.
     return old_feed.get("last_updated") or old_feed.get("updated_at")
 
 
@@ -770,7 +751,6 @@ async def run_scraper(out_path: Path, force_write: bool = False) -> int:
             viewport={"width": 1280, "height": 800}
         )
 
-        # Intercept network requests to abort bandwidth-heavy assets
         await context.route(
             "**/*",
             lambda route: route.abort()
@@ -802,7 +782,7 @@ async def run_scraper(out_path: Path, force_write: bool = False) -> int:
             else:
                 res["last_updated"] = now
                 feeds_updated += 1
-            res["updated_at"] = now  # legacy alias of last_scan
+            res["updated_at"] = now
             final_sports[s_id] = res
 
         elif old.get("rows"):
@@ -812,7 +792,6 @@ async def run_scraper(out_path: Path, force_write: bool = False) -> int:
                 "status": "stale",
                 "error": res.get("error") if res else "Fetch failed",
             }
-            # Failed fetch: do NOT advance this feed's timestamps.
             kept["last_scan"] = _prev_last_scan(old)
             kept["last_updated"] = _prev_last_updated(old)
             final_sports[s_id] = kept
@@ -826,12 +805,10 @@ async def run_scraper(out_path: Path, force_write: bool = False) -> int:
                 "rows": [],
             }
 
-    # Guard: if nothing could be fetched, don't claim a fresh scan.
     if feeds_ok == 0:
         logger.error("No feed was scraped successfully — leaving existing file untouched (timestamps not advanced)")
         return 1
 
-    # Top-level last_updated = most recent change across all feeds that have data.
     stamps = [
         s.get("last_updated") or s.get("updated_at")
         for s in final_sports.values() if s.get("rows")
@@ -842,13 +819,12 @@ async def run_scraper(out_path: Path, force_write: bool = False) -> int:
     payload = {
         "last_scan": now,
         "last_updated": top_last_updated,
-        "generated_at": now,  # legacy alias of last_scan: keeps the current Hub tally green
+        "generated_at": now,
         "sports": final_sports,
     }
 
     content_same = bool(old_payload) and _strip_volatile(old_payload) == _strip_volatile(payload)
 
-    # Throttle: nothing changed and the stored last_scan is recent -> skip the write (no commit, no deploy).
     if content_same and not force_write and "last_scan" in old_payload:
         old_scan = old_payload.get("last_scan") or old_payload.get("generated_at")
         if _age_in_hours(old_scan) < SCAN_WRITE_INTERVAL_HOURS:
@@ -876,7 +852,7 @@ async def run_scraper(out_path: Path, force_write: bool = False) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Summit League, NCHC, WCHA, PFL Standings and USCHO Polls Scraper")
+    ap = argparse.ArgumentParser(description="MVC, PFL, NCHC, WCHA Standings and USCHO Polls Scraper")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="Path to output data.json")
     ap.add_argument("--force-write", action="store_true",
                     help="Write the file even if nothing changed and last_scan is recent")
