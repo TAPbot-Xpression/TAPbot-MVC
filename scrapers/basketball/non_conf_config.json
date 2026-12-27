@@ -1,0 +1,12 @@
+{
+  "men": {
+    "name": "St. Olaf",
+    "stats_url": "https://athletics.stolaf.edu/sports/mens-basketball/stats",
+    "roster_url": "https://athletics.stolaf.edu/sports/mens-basketball/roster?print=true"
+  },
+  "women": {
+    "name": "Wis-Superior",
+    "stats_url": "https://uwsyellowjackets.com/sports/womens-basketball/stats/2026-27",
+    "roster_url": "https://uwsyellowjackets.com/sports/womens-basketball/roster?print=true"
+  }
+}
