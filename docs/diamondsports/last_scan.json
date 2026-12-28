@@ -1,29 +1,8 @@
 {
   "sport": "diamondsports",
-  "last_scan": "2026-12-27T20:37:41.452874+00:00",
-  "last_updated": "2026-12-27T20:37:38.798353+00:00",
+  "last_scan": "2026-12-28T00:29:54.053623+00:00",
+  "last_updated": "2026-12-28T00:29:53.993253+00:00",
   "teams_updated": [
-    "belmont_baseball",
-    "belmont_softball",
-    "bradley_baseball",
-    "bradley_softball",
-    "drake_softball",
-    "evansville_baseball",
-    "evansville_softball",
-    "illinois_state_baseball",
-    "illinois_state_softball",
-    "indiana_state_baseball",
-    "indiana_state_softball",
-    "murray_state_baseball",
-    "murray_state_softball",
-    "northern_iowa_softball",
-    "omaha_baseball",
-    "omaha_softball",
-    "southern_illinois_baseball",
-    "southern_illinois_softball",
-    "uic_baseball",
-    "uic_softball",
-    "valparaiso_baseball",
-    "valparaiso_softball"
+    "northern_iowa_softball"
   ]
 }

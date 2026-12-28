@@ -1,20 +1,6 @@
 {
   "sport": "volleyball",
-  "last_scan": "2026-12-27T20:42:05.607856+00:00",
+  "last_scan": "2026-12-28T00:26:08.845540+00:00",
   "last_updated": "2026-12-27T20:42:05.563589+00:00",
-  "teams_updated": [
-    "belmont_wvball",
-    "bradley_wvball",
-    "drake_wvball",
-    "evansville_wvball",
-    "illinois_state_wvball",
-    "indiana_state_wvball",
-    "murray_state_wvball",
-    "northern_iowa_wvball",
-    "omaha_wvball",
-    "southern_illinois_wvball",
-    "st_thomas_wvball",
-    "uic_wvball",
-    "valparaiso_wvball"
-  ]
+  "teams_updated": []
 }
