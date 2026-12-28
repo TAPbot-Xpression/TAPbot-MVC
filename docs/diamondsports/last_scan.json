@@ -1,8 +1,9 @@
 {
   "sport": "diamondsports",
-  "last_scan": "2026-12-28T00:29:54.053623+00:00",
-  "last_updated": "2026-12-28T00:29:53.993253+00:00",
+  "last_scan": "2026-12-28T20:01:30.426661+00:00",
+  "last_updated": "2026-12-28T20:01:26.112149+00:00",
   "teams_updated": [
+    "bradley_baseball",
     "northern_iowa_softball"
   ]
 }
