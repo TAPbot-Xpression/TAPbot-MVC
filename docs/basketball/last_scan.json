@@ -1,29 +1,13 @@
 {
   "sport": "basketball",
-  "last_scan": "2026-12-30T17:00:36.176657+00:00",
-  "last_updated": "2026-12-30T17:00:36.071796+00:00",
+  "last_scan": "2026-12-31T17:10:14.622840+00:00",
+  "last_updated": "2026-12-31T17:10:03.198477+00:00",
   "teams_updated": [
-    "belmont_men",
-    "belmont_women",
-    "bradley_men",
-    "drake_men",
-    "evansville_men",
-    "evansville_women",
-    "illinois_state_men",
-    "illinois_state_women",
-    "indiana_state_men",
-    "indiana_state_women",
-    "murray_state_men",
-    "murray_state_women",
+    "bradley_women",
+    "drake_women",
     "non_conf_men",
-    "northern_iowa_men",
-    "omaha_men",
     "southern_illinois_men",
-    "southern_illinois_women",
-    "uic_men",
-    "uic_women",
-    "valparaiso_men",
-    "valparaiso_women"
+    "uic_women"
   ],
   "game_log_targets": {
     "men": {
