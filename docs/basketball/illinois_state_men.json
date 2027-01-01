@@ -2,9 +2,9 @@
   "team": "Illinois State",
   "slug": "illinois_state_men",
   "gender": "men",
-  "last_scan": "2026-12-31T17:09:32.189570+00:00",
-  "last_updated": "2026-12-30T16:59:43.703139+00:00",
-  "generated_at": "2026-12-30T16:59:43.703139+00:00",
+  "last_scan": "2027-01-01T17:19:34.454030+00:00",
+  "last_updated": "2027-01-01T17:19:34.454030+00:00",
+  "generated_at": "2027-01-01T17:19:34.454030+00:00",
   "team_stats_status": "ok",
   "team_stats_missing": [],
   "team_stats": {
@@ -69,7 +69,7 @@
     {
       "number": "9",
       "name": "Malik Messina-Moore",
-      "position": "G",
+      "position": "",
       "year": "GR",
       "gp": "14",
       "gs": "13",
@@ -96,7 +96,7 @@
     {
       "number": "11",
       "name": "Johnny Kinziger",
-      "position": "G",
+      "position": "",
       "year": "SR",
       "gp": "15",
       "gs": "15",
@@ -123,7 +123,7 @@
     {
       "number": "35",
       "name": "Chase Walker",
-      "position": "F",
+      "position": "",
       "year": "SR",
       "gp": "15",
       "gs": "12",
@@ -150,7 +150,7 @@
     {
       "number": "3",
       "name": "Mason Klabo",
-      "position": "G",
+      "position": "",
       "year": "SO",
       "gp": "15",
       "gs": "15",
@@ -177,7 +177,7 @@
     {
       "number": "5",
       "name": "Demarion Burch",
-      "position": "G",
+      "position": "",
       "year": "SR",
       "gp": "4",
       "gs": "4",
@@ -204,7 +204,7 @@
     {
       "number": "0",
       "name": "Noah Cleveland",
-      "position": "F",
+      "position": "",
       "year": "SO",
       "gp": "14",
       "gs": "12",
@@ -231,7 +231,7 @@
     {
       "number": "15",
       "name": "Nick Allen",
-      "position": "F",
+      "position": "",
       "year": "R-FR",
       "gp": "15",
       "gs": "1",
@@ -258,7 +258,7 @@
     {
       "number": "33",
       "name": "Louie Semona III",
-      "position": "F",
+      "position": "",
       "year": "SR",
       "gp": "15",
       "gs": "3",
@@ -285,7 +285,7 @@
     {
       "number": "1",
       "name": "Deng Garang",
-      "position": "G",
+      "position": "",
       "year": "R-JR",
       "gp": "15",
       "gs": "0",
@@ -312,7 +312,7 @@
     {
       "number": "13",
       "name": "Ty Blake",
-      "position": "G",
+      "position": "",
       "year": "SR",
       "gp": "3",
       "gs": "0",
@@ -339,7 +339,7 @@
     {
       "number": "25",
       "name": "Jordan Williams",
-      "position": "G",
+      "position": "",
       "year": "FR",
       "gp": "7",
       "gs": "0",
@@ -366,7 +366,7 @@
     {
       "number": "24",
       "name": "Zaxton King",
-      "position": "G",
+      "position": "",
       "year": "JR",
       "gp": "15",
       "gs": "0",
@@ -393,7 +393,7 @@
     {
       "number": "12",
       "name": "Matthew Szafoni",
-      "position": "F",
+      "position": "",
       "year": "FR",
       "gp": "4",
       "gs": "0",
@@ -420,7 +420,7 @@
     {
       "number": "4",
       "name": "Leyton Wolf",
-      "position": "F",
+      "position": "",
       "year": "FR",
       "gp": "4",
       "gs": "0",
@@ -447,7 +447,7 @@
     {
       "number": "2",
       "name": "Isaac Ericksen",
-      "position": "G",
+      "position": "",
       "year": "R-FR",
       "gp": "5",
       "gs": "0",

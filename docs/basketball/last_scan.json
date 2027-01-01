@@ -1,12 +1,20 @@
 {
   "sport": "basketball",
-  "last_scan": "2026-12-31T17:10:14.622840+00:00",
-  "last_updated": "2026-12-31T17:10:03.198477+00:00",
+  "last_scan": "2027-01-01T17:20:08.740235+00:00",
+  "last_updated": "2027-01-01T17:20:08.677323+00:00",
   "teams_updated": [
-    "bradley_women",
-    "drake_women",
-    "non_conf_men",
+    "evansville_women",
+    "illinois_state_men",
+    "illinois_state_women",
+    "indiana_state_women",
+    "murray_state_men",
+    "murray_state_women",
+    "northern_iowa_men",
+    "northern_iowa_women",
+    "omaha_men",
+    "omaha_women",
     "southern_illinois_men",
+    "southern_illinois_women",
     "uic_women"
   ],
   "game_log_targets": {
