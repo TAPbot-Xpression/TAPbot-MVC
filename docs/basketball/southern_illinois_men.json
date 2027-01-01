@@ -2,9 +2,9 @@
   "team": "Southern Illinois",
   "slug": "southern_illinois_men",
   "gender": "men",
-  "last_scan": "2027-01-01T17:19:46.325469+00:00",
-  "last_updated": "2027-01-01T17:19:46.325469+00:00",
-  "generated_at": "2027-01-01T17:19:46.325469+00:00",
+  "last_scan": "2027-01-01T20:07:37.964087+00:00",
+  "last_updated": "2027-01-01T20:07:37.964087+00:00",
+  "generated_at": "2027-01-01T20:07:37.964087+00:00",
   "team_stats_status": "ok",
   "team_stats_missing": [],
   "team_stats": {
@@ -26,7 +26,7 @@
     "stl_per_game": "5.1",
     "blk_per_game": "4.7"
   },
-  "conference_team_stats_status": "ok",
+  "conference_team_stats_status": "kept_previous",
   "conference_team_stats_missing": [],
   "conference_team_stats": {
     "ppg": "68.0",

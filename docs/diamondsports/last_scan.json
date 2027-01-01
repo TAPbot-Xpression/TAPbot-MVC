@@ -1,10 +1,8 @@
 {
   "sport": "diamondsports",
-  "last_scan": "2027-01-01T17:20:52.723865+00:00",
-  "last_updated": "2027-01-01T17:20:52.665797+00:00",
+  "last_scan": "2027-01-01T20:09:34.718531+00:00",
+  "last_updated": "2027-01-01T20:08:32.434217+00:00",
   "teams_updated": [
-    "murray_state_baseball",
-    "non_conf_baseball",
-    "non_conf_softball"
+    "bradley_baseball"
   ]
 }

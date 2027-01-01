@@ -1,10 +1,8 @@
 {
   "sport": "soccer",
-  "last_scan": "2026-12-27T21:20:57.186647+00:00",
-  "last_updated": "2026-12-27T21:20:43.135908+00:00",
+  "last_scan": "2027-01-01T20:04:07.579910+00:00",
+  "last_updated": "2027-01-01T20:02:47.283343+00:00",
   "teams_updated": [
-    "evansville_msoc",
-    "omaha_msoc",
-    "omaha_wsoc"
+    "evansville_msoc"
   ]
 }
