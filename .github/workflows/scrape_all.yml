@@ -1,4 +1,4 @@
-name: Nightly Scrape All
+name: All Stats Scrape
 
 # Place this file at: .github/workflows/nightly.yml
 # Runs all scrapers sequentially every morning at 03:00 AM Central Time (09:00 UTC).
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nightly-scrape
+  group: scrape-all
   cancel-in-progress: false
 
 jobs:
@@ -64,50 +64,57 @@ jobs:
       # continue-on-error lets one failure skip nothing else. Each step has
       # an id so the final check can report failures, and its own timeout.
 
-      # ── 1. PFL Football ────────────────────────────────────────────
+       # ── 1. PFL Football ────────────────────────────────────────────
+      - name: Scrape MVC Soccer
+        id: soccer
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scrapers/soccer/scrape_soccer.py
+
+      # ── 2. PFL Football ────────────────────────────────────────────
       - name: Scrape PFL Football
         id: football
         continue-on-error: true
         timeout-minutes: 10
         run: python scrapers/football/scrape_pfl_football.py
 
-      # ── 2. Volleyball ──────────────────────────────────────────────
-      - name: Scrape Volleyball
+      # ── 3. Volleyball ──────────────────────────────────────────────
+      - name: Scrape MVC Volleyball
         id: volleyball
         continue-on-error: true
         timeout-minutes: 8
         run: python scrapers/volleyball/scrape_volleyball.py
 
-      # ── 3. Hockey ──────────────────────────────────────────────────
-      - name: Scrape Hockey
+      # ── 4. Hockey ──────────────────────────────────────────────────
+      - name: Scrape NCHC & WCHA Hockey
         id: hockey
         continue-on-error: true
         timeout-minutes: 8
         run: python scrapers/hockey/scrape_hockey.py
 
-      # ── 4. Basketball ──────────────────────────────────────────────
-      - name: Scrape Basketball
+      # ── 5. Basketball ──────────────────────────────────────────────
+      - name: Scrape MVC Basketball
         id: basketball
         continue-on-error: true
         timeout-minutes: 8
         run: python scrapers/basketball/scrape_basketball.py
 
-      # ── 5. Diamond Sports ──────────────────────────────────────────
-      - name: Scrape Diamond Sports
+      # ── 6. Diamond Sports ──────────────────────────────────────────
+      - name: Scrape MVC Diamond Sports
         id: diamond
         continue-on-error: true
         timeout-minutes: 8
         run: python scrapers/diamondsports/scrape_diamond_sports.py
 
-      # ── 6. Standings & Polls ───────────────────────────────────────
-      - name: Scrape Standings & Polls
+      # ── 7. Standings & Polls ───────────────────────────────────────
+      - name: Scrape All Standings & Polls
         id: standings
         continue-on-error: true
         timeout-minutes: 8
         run: python scrapers/standings/scrape_standings.py
 
-      # ── 7. Schedules & Results ─────────────────────────────────────
-      - name: Scrape Schedules & Results
+      # ── 8. Schedules & Results ─────────────────────────────────────
+      - name: Scrape All Schedules & Results
         id: schedules
         continue-on-error: true
         timeout-minutes: 15
@@ -147,13 +154,14 @@ jobs:
         run: |
           bad=""
           for r in \
-            "basketball=${{ steps.basketball.outcome }}" \
-            "hockey=${{ steps.hockey.outcome }}" \
+            "soccer=${{ steps.soccer.outcome }}" \
+            "football=${{ steps.football.outcome }}" \
             "volleyball=${{ steps.volleyball.outcome }}" \
+            "hockey=${{ steps.hockey.outcome }}" \
+            "basketball=${{ steps.basketball.outcome }}" \
             "diamond=${{ steps.diamond.outcome }}" \
             "standings=${{ steps.standings.outcome }}" \
-            "schedules=${{ steps.schedules.outcome }}" \
-            "football=${{ steps.football.outcome }}"; do
+            "schedules=${{ steps.schedules.outcome }}"; do
             echo "$r"
             case "$r" in *=failure) bad=1 ;; esac
           done
