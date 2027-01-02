@@ -1,11 +1,17 @@
 {
   "sport": "hockey",
-  "last_scan": "2027-01-01T20:06:59.745996+00:00",
-  "last_updated": "2027-01-01T20:06:59.675447+00:00",
+  "last_scan": "2027-01-02T16:15:10.440493+00:00",
+  "last_updated": "2027-01-02T16:15:08.928419+00:00",
   "teams_updated": [
+    "bemidji_state_whockey",
+    "colorado_college_mhockey",
     "denver_mhockey",
-    "non_conf_whockey",
-    "st_thomas_whockey"
+    "miami_oh_mhockey",
+    "non_conf_mhockey",
+    "north_dakota_mhockey",
+    "ohio_state_whockey",
+    "st_cloud_state_mhockey",
+    "st_thomas_mhockey"
   ],
   "game_log_targets": {
     "men": {
